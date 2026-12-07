@@ -1,0 +1,37 @@
+sequenceDiagram
+    actor User
+    participant UI as MatchDetailsDialog
+    participant API as FastAPI role route
+    participant DB as PostgreSQL
+    participant Match as Matching services
+    participant Cache as In-process explanation cache
+    participant Gemini as Optional Gemini API
+
+    User->>UI: Explicitly request AI Match Insights
+    UI-->>User: Show external-processing disclosure
+    UI->>API: POST /api/{role}/matches/{candidate_id}/explanation + JWT
+    API->>DB: Load caller profile and eligible opposite-role candidate
+    DB-->>API: Profiles or candidate-not-eligible
+    API->>Match: Recompute current factor evidence
+    Match-->>API: Factor statuses/scores and coverage
+    API->>Cache: Lookup scoped evidence fingerprint
+    alt Cached validated response
+        Cache-->>API: Explanation
+    else Cache miss and provider configured
+        API->>Gemini: Roles + allowlisted factor IDs/statuses/scores + coverage
+        Gemini-->>API: Structured explanation candidate
+        API->>API: Validate schema and evidence references
+        alt Valid response
+            API->>Cache: Store with bounded TTL
+            API-->>UI: source=gemini, validated explanation
+        else Invalid response or provider failure
+            API->>API: Build deterministic factor explanation
+            API-->>UI: source=deterministic
+        end
+    else Provider disabled or missing key
+        API->>API: Build deterministic factor explanation
+        API-->>UI: source=deterministic
+    end
+    UI-->>User: Label source and render explanation
+
+    Note over API,Gemini: No profile descriptions, names, email addresses, or raw profile text are sent.

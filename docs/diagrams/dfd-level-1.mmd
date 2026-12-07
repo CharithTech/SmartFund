@@ -1,0 +1,47 @@
+flowchart LR
+    startup[Startup]
+    investor[Investor]
+    admin[Admin]
+    auth((1. Authenticate and authorize))
+    profile((2. Manage profiles and discovery))
+    match((3. Build and rank matches))
+    explain((4. Explain a selected match))
+    connect((5. Manage connections and notifications))
+    feedback((6. Record recommendation feedback))
+    adminops((7. Admin operations and vector reconciliation))
+    pg[(PostgreSQL)]
+    chroma[(ChromaDB)]
+    st[Local Sentence Transformer]
+    gemini[Optional Gemini API]
+
+    startup --> auth
+    investor --> auth
+    admin --> auth
+    auth <--> pg
+    startup <--> profile
+    investor <--> profile
+    profile <--> pg
+    profile -->|Eligible opposite-role profiles| match
+    startup --> match
+    investor --> match
+    match <--> pg
+    match <--> chroma
+    match <--> st
+    match -->|Ranked results| startup
+    match -->|Ranked results| investor
+    startup -->|Explicit request| explain
+    investor -->|Explicit request| explain
+    explain --> match
+    explain -->|Allowlisted evidence only| gemini
+    gemini -->|Structured output| explain
+    explain -->|Validated or deterministic response| startup
+    explain -->|Validated or deterministic response| investor
+    startup <--> connect
+    investor <--> connect
+    connect <--> pg
+    startup --> feedback
+    investor --> feedback
+    feedback <--> pg
+    admin <--> adminops
+    adminops <--> pg
+    adminops <--> chroma

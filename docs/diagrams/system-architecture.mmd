@@ -1,0 +1,28 @@
+flowchart LR
+    startup[Startup user]
+    investor[Investor user]
+    admin[Admin user]
+    browser[Browser]
+    react[React 18 application<br/>React Router and AuthContext]
+    api[FastAPI application<br/>authentication, role authorization, APIs]
+    sql[(PostgreSQL<br/>users, profiles, connections,<br/>feedback, notifications)]
+    matcher[Matching services<br/>structured factors + Sentence Transformer]
+    chroma[(Persistent ChromaDB<br/>candidate embedding reuse)]
+    gemini[Optional Gemini API<br/>reduced explanation evidence]
+
+    startup --> browser
+    investor --> browser
+    admin --> browser
+    browser --> react
+    react <-->|JSON and bearer JWT| api
+    api <--> sql
+    api --> matcher
+    matcher <-->|get/upsert candidate vectors| chroma
+    matcher -. explicit explanation request only .-> gemini
+    api -->|ranked eligible matches| react
+    api -->|validated AI or deterministic explanation| react
+
+    note1["PostgreSQL determines candidate eligibility.<br/>ChromaDB is not used for nearest-neighbor candidate retrieval."]
+    note2["Gemini is optional and receives allowlisted factor evidence,<br/>not profile descriptions or identities."]
+    matcher --- note1
+    gemini --- note2

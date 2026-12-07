@@ -1,0 +1,31 @@
+flowchart TD
+    start([Request role-specific matches])
+    auth{Authenticated role matches route?}
+    requester[Load caller profile]
+    candidates[Select active, discoverable opposite-role candidates from PostgreSQL]
+    loop{More candidates?}
+    factors[Score sector, stage, financial, and geography]
+    text[Prepare role-specific profile text]
+    embedRequester[Generate requester embedding]
+    getCandidate[Read candidate embedding by profile ID and metadata]
+    valid{Fingerprint, model, preparation version, and dimension valid?}
+    generate[Generate candidate embedding locally]
+    save[Upsert candidate vector and metadata]
+    semantic{Both embeddings available?}
+    coverage[Compute known-weight compatibility and evidence coverage]
+    structured[Mark semantic factor unknown; use available structured factors]
+    collect[Collect candidate scores and explanations]
+    sort[Sort by ranking score, compatibility, coverage, then candidate ID]
+    page[Apply limit and offset]
+    response([Return MatchResponse])
+    forbidden([Return authorization error])
+
+    start --> auth
+    auth -- No --> forbidden
+    auth -- Yes --> requester --> candidates --> loop
+    loop -- Yes --> factors --> text --> embedRequester --> getCandidate --> valid
+    valid -- Yes --> semantic
+    valid -- No --> generate --> save --> semantic
+    semantic -- Yes --> coverage --> collect --> loop
+    semantic -- No --> structured --> collect
+    loop -- No --> sort --> page --> response

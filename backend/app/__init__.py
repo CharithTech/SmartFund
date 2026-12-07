@@ -1,0 +1,1 @@
+"""SmartFund FastAPI application."""

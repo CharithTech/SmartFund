@@ -1,0 +1,19 @@
+flowchart LR
+    startup[Startup]
+    investor[Investor]
+    admin[Admin]
+    sf((SmartFund application))
+    pg[(PostgreSQL)]
+    vectors[(Persistent ChromaDB)]
+    gemini[Optional Gemini provider]
+
+    startup -->|Credentials, profile changes, discovery, feedback, requests| sf
+    sf -->|Workspace, profiles, matches, explanations, connection state| startup
+    investor -->|Credentials, profile changes, discovery, feedback, requests| sf
+    sf -->|Workspace, profiles, matches, explanations, connection state| investor
+    admin -->|Credentials, admin actions, vector reconciliation| sf
+    sf -->|Account/profile lists, aggregate stats, diagnostics| admin
+    sf <-->|Account/profile/connection/feedback/notification records| pg
+    sf <-->|Candidate embedding cache reads and writes| vectors
+    sf -->|Reduced factor evidence on explicit explanation requests| gemini
+    gemini -->|Structured explanation response| sf

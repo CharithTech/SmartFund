@@ -1,0 +1,1990 @@
+{
+  "dataset_version": 2,
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "scoring_version": "hybrid-v1",
+  "dataset": "docs/evaluation/synthetic_matching_dataset_v2.json",
+  "scenario_count": 10,
+  "candidate_count_per_scenario": 10,
+  "dataset_summary": {
+    "scenario_count": 10,
+    "distinct_requesters": 10,
+    "candidate_count": 100,
+    "distinct_candidate_profiles": 100,
+    "direction_counts": {
+      "startup-to-investor": 5,
+      "investor-to-startup": 5
+    },
+    "requester_sector_coverage": [
+      "AgriTech",
+      "EdTech",
+      "FinTech",
+      "HealthTech",
+      "SaaS"
+    ],
+    "requester_stage_coverage": [
+      "Pre-Seed",
+      "Seed",
+      "Series A",
+      "Series B"
+    ],
+    "requester_geography_coverage": [
+      "Canada",
+      "India",
+      "Singapore",
+      "United States"
+    ],
+    "relevance_grade_counts": {
+      "0": 50,
+      "1": 30,
+      "2": 20
+    },
+    "relevant_candidate_count": 50
+  },
+  "metric_method": "Macro-average across scenarios. Binary P/R/MRR treat relevance > 0 as relevant; graded NDCG uses gain 2^relevance-1. IDCG is computed from every scenario label, sorted and truncated at K.",
+  "hybrid_tie_break": "Production API order: rounded ranking score descending, rounded compatibility descending, rounded evidence coverage descending, candidate ID ascending.",
+  "per_scenario": [
+    {
+      "scenario_id": 1,
+      "direction": "startup-to-investor",
+      "candidate_count": 10,
+      "relevant_candidate_count": 5,
+      "candidate_scores": [
+        {
+          "candidate_id": 1,
+          "case": "strong_overall",
+          "relevance": 2,
+          "structured_score": 100.0,
+          "semantic_score": 0.7808115238214338,
+          "compatibility_score": 94.52028809553585,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 94.52028809553585
+        },
+        {
+          "candidate_id": 2,
+          "case": "partial_funding",
+          "relevance": 1,
+          "structured_score": 89.33333333333333,
+          "semantic_score": 0.7808115238214338,
+          "compatibility_score": 86.52028809553585,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 86.52028809553585
+        },
+        {
+          "candidate_id": 3,
+          "case": "sector_mismatch",
+          "relevance": 0,
+          "structured_score": 66.66666666666667,
+          "semantic_score": 0.7621223156884055,
+          "compatibility_score": 69.05305789221013,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 69.05305789221013
+        },
+        {
+          "candidate_id": 4,
+          "case": "stage_mismatch",
+          "relevance": 0,
+          "structured_score": 73.33333333333333,
+          "semantic_score": 0.7558785514465709,
+          "compatibility_score": 73.89696378616426,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 73.89696378616426
+        },
+        {
+          "candidate_id": 5,
+          "case": "financial_incompatibility",
+          "relevance": 0,
+          "structured_score": 73.33333333333333,
+          "semantic_score": 0.7808115238214338,
+          "compatibility_score": 74.52028809553585,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 74.52028809553585
+        },
+        {
+          "candidate_id": 6,
+          "case": "geographic_mismatch",
+          "relevance": 0,
+          "structured_score": 86.66666666666667,
+          "semantic_score": 0.7759266254235592,
+          "compatibility_score": 84.39816563558898,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 84.39816563558898
+        },
+        {
+          "candidate_id": 7,
+          "case": "missing_optional_evidence",
+          "relevance": 1,
+          "structured_score": 26.666666666666668,
+          "semantic_score": 0.7071610336725156,
+          "compatibility_score": 83.73116853736197,
+          "evidence_coverage": 45.0,
+          "hybrid_score": 37.67902584181289
+        },
+        {
+          "candidate_id": 8,
+          "case": "unverified_currency",
+          "relevance": 1,
+          "structured_score": 73.33333333333333,
+          "semantic_score": 0.7808115238214338,
+          "compatibility_score": 93.1503601194198,
+          "evidence_coverage": 80.0,
+          "hybrid_score": 74.52028809553585
+        },
+        {
+          "candidate_id": 9,
+          "case": "strong_semantic_weak_structured",
+          "relevance": 0,
+          "structured_score": 66.66666666666667,
+          "semantic_score": 0.8479811045160303,
+          "compatibility_score": 71.19952761290075,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 71.19952761290075
+        },
+        {
+          "candidate_id": 10,
+          "case": "strong_structured_weak_semantic",
+          "relevance": 2,
+          "structured_score": 100.0,
+          "semantic_score": 0.3834594080585067,
+          "compatibility_score": 84.58648520146268,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 84.58648520146268
+        }
+      ],
+      "methods": {
+        "structured": {
+          "metrics": {
+            "candidate_count": 10,
+            "relevant_candidate_count": 5,
+            "precision_at_1": 1.0,
+            "ndcg_at_1": 1.0,
+            "precision_at_3": 1.0,
+            "recall_at_3": 0.6,
+            "ndcg_at_3": 1.0,
+            "precision_at_5": 0.6,
+            "recall_at_5": 0.6,
+            "ndcg_at_5": 0.8683595134906049,
+            "mrr": 1.0
+          },
+          "ranked_candidate_ids": [
+            1,
+            10,
+            2,
+            6,
+            4,
+            5,
+            8,
+            3,
+            9,
+            7
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "candidate_count": 10,
+            "relevant_candidate_count": 5,
+            "precision_at_1": 0.0,
+            "ndcg_at_1": 0.0,
+            "precision_at_3": 0.6666666666666666,
+            "recall_at_3": 0.4,
+            "ndcg_at_3": 0.4437016069115603,
+            "precision_at_5": 0.6,
+            "recall_at_5": 0.6,
+            "ndcg_at_5": 0.44758445344522807,
+            "mrr": 0.5
+          },
+          "ranked_candidate_ids": [
+            9,
+            1,
+            2,
+            5,
+            8,
+            6,
+            3,
+            4,
+            7,
+            10
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "candidate_count": 10,
+            "relevant_candidate_count": 5,
+            "precision_at_1": 1.0,
+            "ndcg_at_1": 1.0,
+            "precision_at_3": 1.0,
+            "recall_at_3": 0.6,
+            "ndcg_at_3": 0.9514426589871553,
+            "precision_at_5": 0.8,
+            "recall_at_5": 0.8,
+            "ndcg_at_5": 0.8884862264047996,
+            "mrr": 1.0
+          },
+          "ranked_candidate_ids": [
+            1,
+            2,
+            10,
+            6,
+            8,
+            5,
+            4,
+            9,
+            3,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": 2,
+      "direction": "investor-to-startup",
+      "candidate_count": 10,
+      "relevant_candidate_count": 5,
+      "candidate_scores": [
+        {
+          "candidate_id": 11,
+          "case": "strong_overall",
+          "relevance": 2,
+          "structured_score": 100.0,
+          "semantic_score": 0.7872562163137276,
+          "compatibility_score": 94.6814054078432,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 94.6814054078432
+        },
+        {
+          "candidate_id": 12,
+          "case": "partial_funding",
+          "relevance": 1,
+          "structured_score": 94.66666666666667,
+          "semantic_score": 0.7872562163137276,
+          "compatibility_score": 90.6814054078432,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 90.6814054078432
+        },
+        {
+          "candidate_id": 13,
+          "case": "sector_mismatch",
+          "relevance": 0,
+          "structured_score": 66.66666666666667,
+          "semantic_score": 0.7519323002643759,
+          "compatibility_score": 68.7983075066094,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 68.7983075066094
+        },
+        {
+          "candidate_id": 14,
+          "case": "stage_mismatch",
+          "relevance": 0,
+          "structured_score": 73.33333333333333,
+          "semantic_score": 0.7838808565426557,
+          "compatibility_score": 74.5970214135664,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 74.5970214135664
+        },
+        {
+          "candidate_id": 15,
+          "case": "financial_incompatibility",
+          "relevance": 0,
+          "structured_score": 73.33333333333333,
+          "semantic_score": 0.7872562163137276,
+          "compatibility_score": 74.68140540784319,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 74.68140540784319
+        },
+        {
+          "candidate_id": 16,
+          "case": "geographic_mismatch",
+          "relevance": 0,
+          "structured_score": 86.66666666666667,
+          "semantic_score": 0.7872562163137276,
+          "compatibility_score": 84.6814054078432,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 84.6814054078432
+        },
+        {
+          "candidate_id": 17,
+          "case": "missing_optional_evidence",
+          "relevance": 1,
+          "structured_score": 100.0,
+          "semantic_score": 0.8800692828255975,
+          "compatibility_score": 97.00173207063996,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 97.00173207063996
+        },
+        {
+          "candidate_id": 18,
+          "case": "unverified_currency",
+          "relevance": 1,
+          "structured_score": 73.33333333333333,
+          "semantic_score": 0.7872562163137276,
+          "compatibility_score": 93.35175675980398,
+          "evidence_coverage": 80.0,
+          "hybrid_score": 74.68140540784317
+        },
+        {
+          "candidate_id": 19,
+          "case": "strong_semantic_weak_structured",
+          "relevance": 0,
+          "structured_score": 66.66666666666667,
+          "semantic_score": 0.7281929374909237,
+          "compatibility_score": 68.20482343727309,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 68.20482343727309
+        },
+        {
+          "candidate_id": 20,
+          "case": "strong_structured_weak_semantic",
+          "relevance": 2,
+          "structured_score": 100.0,
+          "semantic_score": 0.5978700106033561,
+          "compatibility_score": 89.9467502650839,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 89.9467502650839
+        }
+      ],
+      "methods": {
+        "structured": {
+          "metrics": {
+            "candidate_count": 10,
+            "relevant_candidate_count": 5,
+            "precision_at_1": 1.0,
+            "ndcg_at_1": 1.0,
+            "precision_at_3": 1.0,
+            "recall_at_3": 0.6,
+            "ndcg_at_3": 0.9514426589871553,
+            "precision_at_5": 0.8,
+            "recall_at_5": 0.8,
+            "ndcg_at_5": 0.8955428290491828,
+            "mrr": 1.0
+          },
+          "ranked_candidate_ids": [
+            11,
+            17,
+            20,
+            12,
+            16,
+            14,
+            15,
+            18,
+            13,
+            19
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "candidate_count": 10,
+            "relevant_candidate_count": 5,
+            "precision_at_1": 1.0,
+            "ndcg_at_1": 0.3333333333333333,
+            "precision_at_3": 1.0,
+            "recall_at_3": 0.6,
+            "ndcg_at_3": 0.6291344046077069,
+            "precision_at_5": 0.6,
+            "recall_at_5": 0.6,
+            "ndcg_at_5": 0.5463148455053497,
+            "mrr": 1.0
+          },
+          "ranked_candidate_ids": [
+            17,
+            11,
+            12,
+            15,
+            16,
+            18,
+            14,
+            13,
+            19,
+            20
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "candidate_count": 10,
+            "relevant_candidate_count": 5,
+            "precision_at_1": 1.0,
+            "ndcg_at_1": 0.3333333333333333,
+            "precision_at_3": 1.0,
+            "recall_at_3": 0.6,
+            "ndcg_at_3": 0.6291344046077069,
+            "precision_at_5": 0.8,
+            "recall_at_5": 0.8,
+            "ndcg_at_5": 0.7543604792360173,
+            "mrr": 1.0
+          },
+          "ranked_candidate_ids": [
+            17,
+            11,
+            12,
+            20,
+            16,
+            18,
+            15,
+            14,
+            13,
+            19
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": 3,
+      "direction": "startup-to-investor",
+      "candidate_count": 10,
+      "relevant_candidate_count": 5,
+      "candidate_scores": [
+        {
+          "candidate_id": 21,
+          "case": "strong_overall",
+          "relevance": 2,
+          "structured_score": 100.0,
+          "semantic_score": 0.8144628665447042,
+          "compatibility_score": 95.36157166361761,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 95.36157166361761
+        },
+        {
+          "candidate_id": 22,
+          "case": "partial_funding",
+          "relevance": 1,
+          "structured_score": 89.33333333333333,
+          "semantic_score": 0.8144628665447042,
+          "compatibility_score": 87.36157166361761,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 87.36157166361761
+        },
+        {
+          "candidate_id": 23,
+          "case": "sector_mismatch",
+          "relevance": 0,
+          "structured_score": 66.66666666666667,
+          "semantic_score": 0.7890525110082846,
+          "compatibility_score": 69.7263127752071,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 69.7263127752071
+        },
+        {
+          "candidate_id": 24,
+          "case": "stage_mismatch",
+          "relevance": 0,
+          "structured_score": 73.33333333333333,
+          "semantic_score": 0.8355245735522588,
+          "compatibility_score": 75.88811433880647,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 75.88811433880647
+        },
+        {
+          "candidate_id": 25,
+          "case": "financial_incompatibility",
+          "relevance": 0,
+          "structured_score": 73.33333333333333,
+          "semantic_score": 0.8144628665447042,
+          "compatibility_score": 75.36157166361761,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 75.36157166361761
+        },
+        {
+          "candidate_id": 26,
+          "case": "geographic_mismatch",
+          "relevance": 0,
+          "structured_score": 86.66666666666667,
+          "semantic_score": 0.8034391911562173,
+          "compatibility_score": 85.08597977890543,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 85.08597977890543
+        },
+        {
+          "candidate_id": 27,
+          "case": "missing_optional_evidence",
+          "relevance": 1,
+          "structured_score": 26.666666666666668,
+          "semantic_score": 0.7876918737797993,
+          "compatibility_score": 88.20510409887774,
+          "evidence_coverage": 45.0,
+          "hybrid_score": 39.69229684449498
+        },
+        {
+          "candidate_id": 28,
+          "case": "unverified_currency",
+          "relevance": 1,
+          "structured_score": 73.33333333333333,
+          "semantic_score": 0.8144628665447042,
+          "compatibility_score": 94.20196457952201,
+          "evidence_coverage": 80.0,
+          "hybrid_score": 75.36157166361761
+        },
+        {
+          "candidate_id": 29,
+          "case": "strong_semantic_weak_structured",
+          "relevance": 0,
+          "structured_score": 66.66666666666667,
+          "semantic_score": 0.8600156907770001,
+          "compatibility_score": 71.500392269425,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 71.500392269425
+        },
+        {
+          "candidate_id": 30,
+          "case": "strong_structured_weak_semantic",
+          "relevance": 2,
+          "structured_score": 100.0,
+          "semantic_score": 0.30973770764081743,
+          "compatibility_score": 82.74344269102043,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 82.74344269102043
+        }
+      ],
+      "methods": {
+        "structured": {
+          "metrics": {
+            "candidate_count": 10,
+            "relevant_candidate_count": 5,
+            "precision_at_1": 1.0,
+            "ndcg_at_1": 1.0,
+            "precision_at_3": 1.0,
+            "recall_at_3": 0.6,
+            "ndcg_at_3": 1.0,
+            "precision_at_5": 0.6,
+            "recall_at_5": 0.6,
+            "ndcg_at_5": 0.8683595134906049,
+            "mrr": 1.0
+          },
+          "ranked_candidate_ids": [
+            21,
+            30,
+            22,
+            26,
+            24,
+            25,
+            28,
+            23,
+            29,
+            27
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "candidate_count": 10,
+            "relevant_candidate_count": 5,
+            "precision_at_1": 0.0,
+            "ndcg_at_1": 0.0,
+            "precision_at_3": 0.3333333333333333,
+            "recall_at_3": 0.2,
+            "ndcg_at_3": 0.2781491965442198,
+            "precision_at_5": 0.4,
+            "recall_at_5": 0.4,
+            "ndcg_at_5": 0.31088204556583054,
+            "mrr": 0.3333333333333333
+          },
+          "ranked_candidate_ids": [
+            29,
+            24,
+            21,
+            22,
+            25,
+            28,
+            26,
+            23,
+            27,
+            30
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "candidate_count": 10,
+            "relevant_candidate_count": 5,
+            "precision_at_1": 1.0,
+            "ndcg_at_1": 1.0,
+            "precision_at_3": 0.6666666666666666,
+            "recall_at_3": 0.4,
+            "ndcg_at_3": 0.6732934624429354,
+            "precision_at_5": 0.6,
+            "recall_at_5": 0.6,
+            "ndcg_at_5": 0.7927064172140198,
+            "mrr": 1.0
+          },
+          "ranked_candidate_ids": [
+            21,
+            22,
+            26,
+            30,
+            24,
+            28,
+            25,
+            29,
+            23,
+            27
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": 4,
+      "direction": "investor-to-startup",
+      "candidate_count": 10,
+      "relevant_candidate_count": 5,
+      "candidate_scores": [
+        {
+          "candidate_id": 31,
+          "case": "strong_overall",
+          "relevance": 2,
+          "structured_score": 100.0,
+          "semantic_score": 0.8291503112707479,
+          "compatibility_score": 95.72875778176869,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 95.72875778176869
+        },
+        {
+          "candidate_id": 32,
+          "case": "partial_funding",
+          "relevance": 1,
+          "structured_score": 94.66666666666667,
+          "semantic_score": 0.8291503112707479,
+          "compatibility_score": 91.72875778176869,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 91.72875778176869
+        },
+        {
+          "candidate_id": 33,
+          "case": "sector_mismatch",
+          "relevance": 0,
+          "structured_score": 66.66666666666667,
+          "semantic_score": 0.8394526217508645,
+          "compatibility_score": 70.98631554377161,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 70.98631554377161
+        },
+        {
+          "candidate_id": 34,
+          "case": "stage_mismatch",
+          "relevance": 0,
+          "structured_score": 73.33333333333333,
+          "semantic_score": 0.8165399196080796,
+          "compatibility_score": 75.41349799020199,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 75.41349799020199
+        },
+        {
+          "candidate_id": 35,
+          "case": "financial_incompatibility",
+          "relevance": 0,
+          "structured_score": 73.33333333333333,
+          "semantic_score": 0.8291503112707479,
+          "compatibility_score": 75.72875778176869,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 75.72875778176869
+        },
+        {
+          "candidate_id": 36,
+          "case": "geographic_mismatch",
+          "relevance": 0,
+          "structured_score": 86.66666666666667,
+          "semantic_score": 0.8291503112707479,
+          "compatibility_score": 85.72875778176869,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 85.72875778176869
+        },
+        {
+          "candidate_id": 37,
+          "case": "missing_optional_evidence",
+          "relevance": 1,
+          "structured_score": 100.0,
+          "semantic_score": 0.909948728084905,
+          "compatibility_score": 97.74871820212263,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 97.74871820212263
+        },
+        {
+          "candidate_id": 38,
+          "case": "unverified_currency",
+          "relevance": 1,
+          "structured_score": 73.33333333333333,
+          "semantic_score": 0.8291503112707479,
+          "compatibility_score": 94.66094722721087,
+          "evidence_coverage": 80.0,
+          "hybrid_score": 75.72875778176869
+        },
+        {
+          "candidate_id": 39,
+          "case": "strong_semantic_weak_structured",
+          "relevance": 0,
+          "structured_score": 66.66666666666667,
+          "semantic_score": 0.8139044144766765,
+          "compatibility_score": 70.3476103619169,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 70.3476103619169
+        },
+        {
+          "candidate_id": 40,
+          "case": "strong_structured_weak_semantic",
+          "relevance": 2,
+          "structured_score": 100.0,
+          "semantic_score": 0.6282275652561842,
+          "compatibility_score": 90.7056891314046,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 90.7056891314046
+        }
+      ],
+      "methods": {
+        "structured": {
+          "metrics": {
+            "candidate_count": 10,
+            "relevant_candidate_count": 5,
+            "precision_at_1": 1.0,
+            "ndcg_at_1": 1.0,
+            "precision_at_3": 1.0,
+            "recall_at_3": 0.6,
+            "ndcg_at_3": 0.9514426589871553,
+            "precision_at_5": 0.8,
+            "recall_at_5": 0.8,
+            "ndcg_at_5": 0.8955428290491828,
+            "mrr": 1.0
+          },
+          "ranked_candidate_ids": [
+            31,
+            37,
+            40,
+            32,
+            36,
+            34,
+            35,
+            38,
+            33,
+            39
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "candidate_count": 10,
+            "relevant_candidate_count": 5,
+            "precision_at_1": 1.0,
+            "ndcg_at_1": 0.3333333333333333,
+            "precision_at_3": 0.6666666666666666,
+            "recall_at_3": 0.4,
+            "ndcg_at_3": 0.4635819942403664,
+            "precision_at_5": 0.6,
+            "recall_at_5": 0.6,
+            "ndcg_at_5": 0.47190437955845815,
+            "mrr": 1.0
+          },
+          "ranked_candidate_ids": [
+            37,
+            33,
+            31,
+            32,
+            35,
+            36,
+            38,
+            34,
+            39,
+            40
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "candidate_count": 10,
+            "relevant_candidate_count": 5,
+            "precision_at_1": 1.0,
+            "ndcg_at_1": 0.3333333333333333,
+            "precision_at_3": 1.0,
+            "recall_at_3": 0.6,
+            "ndcg_at_3": 0.6291344046077069,
+            "precision_at_5": 0.8,
+            "recall_at_5": 0.8,
+            "ndcg_at_5": 0.7543604792360173,
+            "mrr": 1.0
+          },
+          "ranked_candidate_ids": [
+            37,
+            31,
+            32,
+            40,
+            36,
+            38,
+            35,
+            34,
+            33,
+            39
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": 5,
+      "direction": "startup-to-investor",
+      "candidate_count": 10,
+      "relevant_candidate_count": 5,
+      "candidate_scores": [
+        {
+          "candidate_id": 41,
+          "case": "strong_overall",
+          "relevance": 2,
+          "structured_score": 100.0,
+          "semantic_score": 0.7433140911728883,
+          "compatibility_score": 93.58285227932221,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 93.58285227932221
+        },
+        {
+          "candidate_id": 42,
+          "case": "partial_funding",
+          "relevance": 1,
+          "structured_score": 89.33333333333333,
+          "semantic_score": 0.7433140911728883,
+          "compatibility_score": 85.58285227932221,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 85.58285227932221
+        },
+        {
+          "candidate_id": 43,
+          "case": "sector_mismatch",
+          "relevance": 0,
+          "structured_score": 66.66666666666667,
+          "semantic_score": 0.7256253821711882,
+          "compatibility_score": 68.1406345542797,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 68.1406345542797
+        },
+        {
+          "candidate_id": 44,
+          "case": "stage_mismatch",
+          "relevance": 0,
+          "structured_score": 73.33333333333333,
+          "semantic_score": 0.738983847127058,
+          "compatibility_score": 73.47459617817645,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 73.47459617817645
+        },
+        {
+          "candidate_id": 45,
+          "case": "financial_incompatibility",
+          "relevance": 0,
+          "structured_score": 73.33333333333333,
+          "semantic_score": 0.7433140911728883,
+          "compatibility_score": 73.58285227932221,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 73.58285227932221
+        },
+        {
+          "candidate_id": 46,
+          "case": "geographic_mismatch",
+          "relevance": 0,
+          "structured_score": 86.66666666666667,
+          "semantic_score": 0.7523419165852914,
+          "compatibility_score": 83.80854791463229,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 83.80854791463229
+        },
+        {
+          "candidate_id": 47,
+          "case": "missing_optional_evidence",
+          "relevance": 1,
+          "structured_score": 26.666666666666668,
+          "semantic_score": 0.7174049249625023,
+          "compatibility_score": 84.3002736090279,
+          "evidence_coverage": 45.0,
+          "hybrid_score": 37.93512312406255
+        },
+        {
+          "candidate_id": 48,
+          "case": "unverified_currency",
+          "relevance": 1,
+          "structured_score": 73.33333333333333,
+          "semantic_score": 0.7433140911728883,
+          "compatibility_score": 91.97856534915277,
+          "evidence_coverage": 80.0,
+          "hybrid_score": 73.58285227932221
+        },
+        {
+          "candidate_id": 49,
+          "case": "strong_semantic_weak_structured",
+          "relevance": 0,
+          "structured_score": 66.66666666666667,
+          "semantic_score": 0.8094864125858322,
+          "compatibility_score": 70.2371603146458,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 70.2371603146458
+        },
+        {
+          "candidate_id": 50,
+          "case": "strong_structured_weak_semantic",
+          "relevance": 2,
+          "structured_score": 100.0,
+          "semantic_score": 0.35764717307039345,
+          "compatibility_score": 83.94117932675982,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 83.94117932675982
+        }
+      ],
+      "methods": {
+        "structured": {
+          "metrics": {
+            "candidate_count": 10,
+            "relevant_candidate_count": 5,
+            "precision_at_1": 1.0,
+            "ndcg_at_1": 1.0,
+            "precision_at_3": 1.0,
+            "recall_at_3": 0.6,
+            "ndcg_at_3": 1.0,
+            "precision_at_5": 0.6,
+            "recall_at_5": 0.6,
+            "ndcg_at_5": 0.8683595134906049,
+            "mrr": 1.0
+          },
+          "ranked_candidate_ids": [
+            41,
+            50,
+            42,
+            46,
+            44,
+            45,
+            48,
+            43,
+            49,
+            47
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "candidate_count": 10,
+            "relevant_candidate_count": 5,
+            "precision_at_1": 0.0,
+            "ndcg_at_1": 0.0,
+            "precision_at_3": 0.3333333333333333,
+            "recall_at_3": 0.2,
+            "ndcg_at_3": 0.2781491965442198,
+            "precision_at_5": 0.4,
+            "recall_at_5": 0.4,
+            "ndcg_at_5": 0.31088204556583054,
+            "mrr": 0.3333333333333333
+          },
+          "ranked_candidate_ids": [
+            49,
+            46,
+            41,
+            42,
+            45,
+            48,
+            44,
+            43,
+            47,
+            50
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "candidate_count": 10,
+            "relevant_candidate_count": 5,
+            "precision_at_1": 1.0,
+            "ndcg_at_1": 1.0,
+            "precision_at_3": 1.0,
+            "recall_at_3": 0.6,
+            "ndcg_at_3": 0.9514426589871553,
+            "precision_at_5": 0.8,
+            "recall_at_5": 0.8,
+            "ndcg_at_5": 0.8884862264047996,
+            "mrr": 1.0
+          },
+          "ranked_candidate_ids": [
+            41,
+            42,
+            50,
+            46,
+            48,
+            45,
+            44,
+            49,
+            43,
+            47
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": 6,
+      "direction": "investor-to-startup",
+      "candidate_count": 10,
+      "relevant_candidate_count": 5,
+      "candidate_scores": [
+        {
+          "candidate_id": 51,
+          "case": "strong_overall",
+          "relevance": 2,
+          "structured_score": 100.0,
+          "semantic_score": 0.766608788314996,
+          "compatibility_score": 94.1652197078749,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 94.1652197078749
+        },
+        {
+          "candidate_id": 52,
+          "case": "partial_funding",
+          "relevance": 1,
+          "structured_score": 94.66666666666667,
+          "semantic_score": 0.766608788314996,
+          "compatibility_score": 90.1652197078749,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 90.1652197078749
+        },
+        {
+          "candidate_id": 53,
+          "case": "sector_mismatch",
+          "relevance": 0,
+          "structured_score": 66.66666666666667,
+          "semantic_score": 0.7136124530813047,
+          "compatibility_score": 67.84031132703262,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 67.84031132703262
+        },
+        {
+          "candidate_id": 54,
+          "case": "stage_mismatch",
+          "relevance": 0,
+          "structured_score": 73.33333333333333,
+          "semantic_score": 0.7581804427326755,
+          "compatibility_score": 73.95451106831689,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 73.95451106831689
+        },
+        {
+          "candidate_id": 55,
+          "case": "financial_incompatibility",
+          "relevance": 0,
+          "structured_score": 73.33333333333333,
+          "semantic_score": 0.766608788314996,
+          "compatibility_score": 74.1652197078749,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 74.1652197078749
+        },
+        {
+          "candidate_id": 56,
+          "case": "geographic_mismatch",
+          "relevance": 0,
+          "structured_score": 86.66666666666667,
+          "semantic_score": 0.766608788314996,
+          "compatibility_score": 84.1652197078749,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 84.1652197078749
+        },
+        {
+          "candidate_id": 57,
+          "case": "missing_optional_evidence",
+          "relevance": 1,
+          "structured_score": 100.0,
+          "semantic_score": 0.8691381522533114,
+          "compatibility_score": 96.72845380633278,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 96.72845380633278
+        },
+        {
+          "candidate_id": 58,
+          "case": "unverified_currency",
+          "relevance": 1,
+          "structured_score": 73.33333333333333,
+          "semantic_score": 0.766608788314996,
+          "compatibility_score": 92.70652463484362,
+          "evidence_coverage": 80.0,
+          "hybrid_score": 74.1652197078749
+        },
+        {
+          "candidate_id": 59,
+          "case": "strong_semantic_weak_structured",
+          "relevance": 0,
+          "structured_score": 66.66666666666667,
+          "semantic_score": 0.6412569137662417,
+          "compatibility_score": 66.03142284415604,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 66.03142284415604
+        },
+        {
+          "candidate_id": 60,
+          "case": "strong_structured_weak_semantic",
+          "relevance": 2,
+          "structured_score": 100.0,
+          "semantic_score": 0.6078306886239951,
+          "compatibility_score": 90.19576721559989,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 90.19576721559989
+        }
+      ],
+      "methods": {
+        "structured": {
+          "metrics": {
+            "candidate_count": 10,
+            "relevant_candidate_count": 5,
+            "precision_at_1": 1.0,
+            "ndcg_at_1": 1.0,
+            "precision_at_3": 1.0,
+            "recall_at_3": 0.6,
+            "ndcg_at_3": 0.9514426589871553,
+            "precision_at_5": 0.8,
+            "recall_at_5": 0.8,
+            "ndcg_at_5": 0.8955428290491828,
+            "mrr": 1.0
+          },
+          "ranked_candidate_ids": [
+            51,
+            57,
+            60,
+            52,
+            56,
+            54,
+            55,
+            58,
+            53,
+            59
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "candidate_count": 10,
+            "relevant_candidate_count": 5,
+            "precision_at_1": 1.0,
+            "ndcg_at_1": 0.3333333333333333,
+            "precision_at_3": 1.0,
+            "recall_at_3": 0.6,
+            "ndcg_at_3": 0.6291344046077069,
+            "precision_at_5": 0.6,
+            "recall_at_5": 0.6,
+            "ndcg_at_5": 0.5463148455053497,
+            "mrr": 1.0
+          },
+          "ranked_candidate_ids": [
+            57,
+            51,
+            52,
+            55,
+            56,
+            58,
+            54,
+            53,
+            59,
+            60
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "candidate_count": 10,
+            "relevant_candidate_count": 5,
+            "precision_at_1": 1.0,
+            "ndcg_at_1": 0.3333333333333333,
+            "precision_at_3": 1.0,
+            "recall_at_3": 0.6,
+            "ndcg_at_3": 0.8145672023038535,
+            "precision_at_5": 0.8,
+            "recall_at_5": 0.8,
+            "ndcg_at_5": 0.7766857240748665,
+            "mrr": 1.0
+          },
+          "ranked_candidate_ids": [
+            57,
+            51,
+            60,
+            52,
+            56,
+            58,
+            55,
+            54,
+            53,
+            59
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": 7,
+      "direction": "startup-to-investor",
+      "candidate_count": 10,
+      "relevant_candidate_count": 5,
+      "candidate_scores": [
+        {
+          "candidate_id": 61,
+          "case": "strong_overall",
+          "relevance": 2,
+          "structured_score": 100.0,
+          "semantic_score": 0.7890350267989277,
+          "compatibility_score": 94.72587566997319,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 94.72587566997319
+        },
+        {
+          "candidate_id": 62,
+          "case": "partial_funding",
+          "relevance": 1,
+          "structured_score": 89.33333333333333,
+          "semantic_score": 0.7890350267989277,
+          "compatibility_score": 86.72587566997319,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 86.72587566997319
+        },
+        {
+          "candidate_id": 63,
+          "case": "sector_mismatch",
+          "relevance": 0,
+          "structured_score": 66.66666666666667,
+          "semantic_score": 0.7708637125388728,
+          "compatibility_score": 69.27159281347181,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 69.27159281347181
+        },
+        {
+          "candidate_id": 64,
+          "case": "stage_mismatch",
+          "relevance": 0,
+          "structured_score": 73.33333333333333,
+          "semantic_score": 0.7601791364303413,
+          "compatibility_score": 74.00447841075854,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 74.00447841075854
+        },
+        {
+          "candidate_id": 65,
+          "case": "financial_incompatibility",
+          "relevance": 0,
+          "structured_score": 73.33333333333333,
+          "semantic_score": 0.7890350267989277,
+          "compatibility_score": 74.72587566997319,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 74.72587566997319
+        },
+        {
+          "candidate_id": 66,
+          "case": "geographic_mismatch",
+          "relevance": 0,
+          "structured_score": 86.66666666666667,
+          "semantic_score": 0.799882272380455,
+          "compatibility_score": 84.99705680951138,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 84.99705680951138
+        },
+        {
+          "candidate_id": 67,
+          "case": "missing_optional_evidence",
+          "relevance": 1,
+          "structured_score": 26.666666666666668,
+          "semantic_score": 0.741924188692977,
+          "compatibility_score": 85.66245492738761,
+          "evidence_coverage": 45.0,
+          "hybrid_score": 38.54810471732443
+        },
+        {
+          "candidate_id": 68,
+          "case": "unverified_currency",
+          "relevance": 1,
+          "structured_score": 73.33333333333333,
+          "semantic_score": 0.7890350267989277,
+          "compatibility_score": 93.4073445874665,
+          "evidence_coverage": 80.0,
+          "hybrid_score": 74.72587566997319
+        },
+        {
+          "candidate_id": 69,
+          "case": "strong_semantic_weak_structured",
+          "relevance": 0,
+          "structured_score": 66.66666666666667,
+          "semantic_score": 0.8231197391754602,
+          "compatibility_score": 70.5779934793865,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 70.5779934793865
+        },
+        {
+          "candidate_id": 70,
+          "case": "strong_structured_weak_semantic",
+          "relevance": 2,
+          "structured_score": 100.0,
+          "semantic_score": 0.25313231750341264,
+          "compatibility_score": 81.32830793758532,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 81.32830793758532
+        }
+      ],
+      "methods": {
+        "structured": {
+          "metrics": {
+            "candidate_count": 10,
+            "relevant_candidate_count": 5,
+            "precision_at_1": 1.0,
+            "ndcg_at_1": 1.0,
+            "precision_at_3": 1.0,
+            "recall_at_3": 0.6,
+            "ndcg_at_3": 1.0,
+            "precision_at_5": 0.6,
+            "recall_at_5": 0.6,
+            "ndcg_at_5": 0.8683595134906049,
+            "mrr": 1.0
+          },
+          "ranked_candidate_ids": [
+            61,
+            70,
+            62,
+            66,
+            64,
+            65,
+            68,
+            63,
+            69,
+            67
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "candidate_count": 10,
+            "relevant_candidate_count": 5,
+            "precision_at_1": 0.0,
+            "ndcg_at_1": 0.0,
+            "precision_at_3": 0.3333333333333333,
+            "recall_at_3": 0.2,
+            "ndcg_at_3": 0.2781491965442198,
+            "precision_at_5": 0.4,
+            "recall_at_5": 0.4,
+            "ndcg_at_5": 0.31088204556583054,
+            "mrr": 0.3333333333333333
+          },
+          "ranked_candidate_ids": [
+            69,
+            66,
+            61,
+            62,
+            65,
+            68,
+            63,
+            64,
+            67,
+            70
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "candidate_count": 10,
+            "relevant_candidate_count": 5,
+            "precision_at_1": 1.0,
+            "ndcg_at_1": 1.0,
+            "precision_at_3": 0.6666666666666666,
+            "recall_at_3": 0.4,
+            "ndcg_at_3": 0.6732934624429354,
+            "precision_at_5": 0.8,
+            "recall_at_5": 0.8,
+            "ndcg_at_5": 0.8549983591465258,
+            "mrr": 1.0
+          },
+          "ranked_candidate_ids": [
+            61,
+            62,
+            66,
+            70,
+            68,
+            65,
+            64,
+            69,
+            63,
+            67
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": 8,
+      "direction": "investor-to-startup",
+      "candidate_count": 10,
+      "relevant_candidate_count": 5,
+      "candidate_scores": [
+        {
+          "candidate_id": 71,
+          "case": "strong_overall",
+          "relevance": 2,
+          "structured_score": 100.0,
+          "semantic_score": 0.7616980334782164,
+          "compatibility_score": 94.04245083695541,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 94.04245083695541
+        },
+        {
+          "candidate_id": 72,
+          "case": "partial_funding",
+          "relevance": 1,
+          "structured_score": 94.66666666666667,
+          "semantic_score": 0.7616980334782164,
+          "compatibility_score": 90.04245083695541,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 90.04245083695541
+        },
+        {
+          "candidate_id": 73,
+          "case": "sector_mismatch",
+          "relevance": 0,
+          "structured_score": 66.66666666666667,
+          "semantic_score": 0.7807015710978317,
+          "compatibility_score": 69.51753927744579,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 69.51753927744579
+        },
+        {
+          "candidate_id": 74,
+          "case": "stage_mismatch",
+          "relevance": 0,
+          "structured_score": 73.33333333333333,
+          "semantic_score": 0.7707394852973767,
+          "compatibility_score": 74.26848713243442,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 74.26848713243442
+        },
+        {
+          "candidate_id": 75,
+          "case": "financial_incompatibility",
+          "relevance": 0,
+          "structured_score": 73.33333333333333,
+          "semantic_score": 0.7616980334782164,
+          "compatibility_score": 74.04245083695541,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 74.04245083695541
+        },
+        {
+          "candidate_id": 76,
+          "case": "geographic_mismatch",
+          "relevance": 0,
+          "structured_score": 86.66666666666667,
+          "semantic_score": 0.7616980334782164,
+          "compatibility_score": 84.04245083695541,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 84.04245083695541
+        },
+        {
+          "candidate_id": 77,
+          "case": "missing_optional_evidence",
+          "relevance": 1,
+          "structured_score": 100.0,
+          "semantic_score": 0.8646426501144427,
+          "compatibility_score": 96.61606625286106,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 96.61606625286106
+        },
+        {
+          "candidate_id": 78,
+          "case": "unverified_currency",
+          "relevance": 1,
+          "structured_score": 73.33333333333333,
+          "semantic_score": 0.7616980334782164,
+          "compatibility_score": 92.55306354619427,
+          "evidence_coverage": 80.0,
+          "hybrid_score": 74.04245083695541
+        },
+        {
+          "candidate_id": 79,
+          "case": "strong_semantic_weak_structured",
+          "relevance": 0,
+          "structured_score": 66.66666666666667,
+          "semantic_score": 0.7396282682734775,
+          "compatibility_score": 68.49070670683693,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 68.49070670683693
+        },
+        {
+          "candidate_id": 80,
+          "case": "strong_structured_weak_semantic",
+          "relevance": 2,
+          "structured_score": 100.0,
+          "semantic_score": 0.4843735831474387,
+          "compatibility_score": 87.10933957868596,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 87.10933957868596
+        }
+      ],
+      "methods": {
+        "structured": {
+          "metrics": {
+            "candidate_count": 10,
+            "relevant_candidate_count": 5,
+            "precision_at_1": 1.0,
+            "ndcg_at_1": 1.0,
+            "precision_at_3": 1.0,
+            "recall_at_3": 0.6,
+            "ndcg_at_3": 0.9514426589871553,
+            "precision_at_5": 0.8,
+            "recall_at_5": 0.8,
+            "ndcg_at_5": 0.8955428290491828,
+            "mrr": 1.0
+          },
+          "ranked_candidate_ids": [
+            71,
+            77,
+            80,
+            72,
+            76,
+            74,
+            75,
+            78,
+            73,
+            79
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "candidate_count": 10,
+            "relevant_candidate_count": 5,
+            "precision_at_1": 1.0,
+            "ndcg_at_1": 0.3333333333333333,
+            "precision_at_3": 0.3333333333333333,
+            "recall_at_3": 0.2,
+            "ndcg_at_3": 0.18543279769614657,
+            "precision_at_5": 0.6,
+            "recall_at_5": 0.6,
+            "ndcg_at_5": 0.4313599096558011,
+            "mrr": 1.0
+          },
+          "ranked_candidate_ids": [
+            77,
+            73,
+            74,
+            71,
+            72,
+            75,
+            76,
+            78,
+            79,
+            80
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "candidate_count": 10,
+            "relevant_candidate_count": 5,
+            "precision_at_1": 1.0,
+            "ndcg_at_1": 0.3333333333333333,
+            "precision_at_3": 1.0,
+            "recall_at_3": 0.6,
+            "ndcg_at_3": 0.6291344046077069,
+            "precision_at_5": 0.8,
+            "recall_at_5": 0.8,
+            "ndcg_at_5": 0.7543604792360173,
+            "mrr": 1.0
+          },
+          "ranked_candidate_ids": [
+            77,
+            71,
+            72,
+            80,
+            76,
+            74,
+            78,
+            75,
+            73,
+            79
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": 9,
+      "direction": "startup-to-investor",
+      "candidate_count": 10,
+      "relevant_candidate_count": 5,
+      "candidate_scores": [
+        {
+          "candidate_id": 81,
+          "case": "strong_overall",
+          "relevance": 2,
+          "structured_score": 100.0,
+          "semantic_score": 0.8806752199084336,
+          "compatibility_score": 97.01688049771084,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 97.01688049771084
+        },
+        {
+          "candidate_id": 82,
+          "case": "partial_funding",
+          "relevance": 1,
+          "structured_score": 89.33333333333333,
+          "semantic_score": 0.8806752199084336,
+          "compatibility_score": 89.01688049771084,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 89.01688049771084
+        },
+        {
+          "candidate_id": 83,
+          "case": "sector_mismatch",
+          "relevance": 0,
+          "structured_score": 66.66666666666667,
+          "semantic_score": 0.837397166697455,
+          "compatibility_score": 70.93492916743638,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 70.93492916743638
+        },
+        {
+          "candidate_id": 84,
+          "case": "stage_mismatch",
+          "relevance": 0,
+          "structured_score": 73.33333333333333,
+          "semantic_score": 0.8821359205975264,
+          "compatibility_score": 77.05339801493815,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 77.05339801493815
+        },
+        {
+          "candidate_id": 85,
+          "case": "financial_incompatibility",
+          "relevance": 0,
+          "structured_score": 73.33333333333333,
+          "semantic_score": 0.8806752199084336,
+          "compatibility_score": 77.01688049771084,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 77.01688049771084
+        },
+        {
+          "candidate_id": 86,
+          "case": "geographic_mismatch",
+          "relevance": 0,
+          "structured_score": 86.66666666666667,
+          "semantic_score": 0.8872823012629633,
+          "compatibility_score": 87.18205753157409,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 87.18205753157409
+        },
+        {
+          "candidate_id": 87,
+          "case": "missing_optional_evidence",
+          "relevance": 1,
+          "structured_score": 26.666666666666668,
+          "semantic_score": 0.8435621128904823,
+          "compatibility_score": 91.30900627169348,
+          "evidence_coverage": 45.0,
+          "hybrid_score": 41.08905282226206
+        },
+        {
+          "candidate_id": 88,
+          "case": "unverified_currency",
+          "relevance": 1,
+          "structured_score": 73.33333333333333,
+          "semantic_score": 0.8806752199084336,
+          "compatibility_score": 96.27110062213856,
+          "evidence_coverage": 80.0,
+          "hybrid_score": 77.01688049771084
+        },
+        {
+          "candidate_id": 89,
+          "case": "strong_semantic_weak_structured",
+          "relevance": 0,
+          "structured_score": 66.66666666666667,
+          "semantic_score": 0.881749544712086,
+          "compatibility_score": 72.04373861780215,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 72.04373861780215
+        },
+        {
+          "candidate_id": 90,
+          "case": "strong_structured_weak_semantic",
+          "relevance": 2,
+          "structured_score": 100.0,
+          "semantic_score": 0.25792664248424885,
+          "compatibility_score": 81.44816606210622,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 81.44816606210622
+        }
+      ],
+      "methods": {
+        "structured": {
+          "metrics": {
+            "candidate_count": 10,
+            "relevant_candidate_count": 5,
+            "precision_at_1": 1.0,
+            "ndcg_at_1": 1.0,
+            "precision_at_3": 1.0,
+            "recall_at_3": 0.6,
+            "ndcg_at_3": 1.0,
+            "precision_at_5": 0.6,
+            "recall_at_5": 0.6,
+            "ndcg_at_5": 0.8683595134906049,
+            "mrr": 1.0
+          },
+          "ranked_candidate_ids": [
+            81,
+            90,
+            82,
+            86,
+            84,
+            85,
+            88,
+            83,
+            89,
+            87
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "candidate_count": 10,
+            "relevant_candidate_count": 5,
+            "precision_at_1": 0.0,
+            "ndcg_at_1": 0.0,
+            "precision_at_3": 0.0,
+            "recall_at_3": 0.0,
+            "ndcg_at_3": 0.0,
+            "precision_at_5": 0.4,
+            "recall_at_5": 0.4,
+            "ndcg_at_5": 0.27033757566317346,
+            "mrr": 0.25
+          },
+          "ranked_candidate_ids": [
+            86,
+            84,
+            89,
+            81,
+            82,
+            85,
+            88,
+            87,
+            83,
+            90
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "candidate_count": 10,
+            "relevant_candidate_count": 5,
+            "precision_at_1": 1.0,
+            "ndcg_at_1": 1.0,
+            "precision_at_3": 0.6666666666666666,
+            "recall_at_3": 0.4,
+            "ndcg_at_3": 0.6732934624429354,
+            "precision_at_5": 0.6,
+            "recall_at_5": 0.6,
+            "ndcg_at_5": 0.7927064172140198,
+            "mrr": 1.0
+          },
+          "ranked_candidate_ids": [
+            81,
+            82,
+            86,
+            90,
+            84,
+            88,
+            85,
+            89,
+            83,
+            87
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": 10,
+      "direction": "investor-to-startup",
+      "candidate_count": 10,
+      "relevant_candidate_count": 5,
+      "candidate_scores": [
+        {
+          "candidate_id": 91,
+          "case": "strong_overall",
+          "relevance": 2,
+          "structured_score": 100.0,
+          "semantic_score": 0.7309425917167367,
+          "compatibility_score": 93.27356479291842,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 93.27356479291842
+        },
+        {
+          "candidate_id": 92,
+          "case": "partial_funding",
+          "relevance": 1,
+          "structured_score": 94.66666666666667,
+          "semantic_score": 0.7309425917167367,
+          "compatibility_score": 89.27356479291842,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 89.27356479291842
+        },
+        {
+          "candidate_id": 93,
+          "case": "sector_mismatch",
+          "relevance": 0,
+          "structured_score": 66.66666666666667,
+          "semantic_score": 0.713481775280298,
+          "compatibility_score": 67.83704438200745,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 67.83704438200745
+        },
+        {
+          "candidate_id": 94,
+          "case": "stage_mismatch",
+          "relevance": 0,
+          "structured_score": 73.33333333333333,
+          "semantic_score": 0.7146372302716538,
+          "compatibility_score": 72.86593075679134,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 72.86593075679134
+        },
+        {
+          "candidate_id": 95,
+          "case": "financial_incompatibility",
+          "relevance": 0,
+          "structured_score": 73.33333333333333,
+          "semantic_score": 0.7309425917167367,
+          "compatibility_score": 73.27356479291842,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 73.27356479291842
+        },
+        {
+          "candidate_id": 96,
+          "case": "geographic_mismatch",
+          "relevance": 0,
+          "structured_score": 86.66666666666667,
+          "semantic_score": 0.7309425917167367,
+          "compatibility_score": 83.27356479291842,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 83.27356479291842
+        },
+        {
+          "candidate_id": 97,
+          "case": "missing_optional_evidence",
+          "relevance": 1,
+          "structured_score": 100.0,
+          "semantic_score": 0.8535912844207701,
+          "compatibility_score": 96.33978211051925,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 96.33978211051925
+        },
+        {
+          "candidate_id": 98,
+          "case": "unverified_currency",
+          "relevance": 1,
+          "structured_score": 73.33333333333333,
+          "semantic_score": 0.7309425917167367,
+          "compatibility_score": 91.59195599114803,
+          "evidence_coverage": 80.0,
+          "hybrid_score": 73.27356479291842
+        },
+        {
+          "candidate_id": 99,
+          "case": "strong_semantic_weak_structured",
+          "relevance": 0,
+          "structured_score": 66.66666666666667,
+          "semantic_score": 0.6684083467509293,
+          "compatibility_score": 66.71020866877323,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 66.71020866877323
+        },
+        {
+          "candidate_id": 100,
+          "case": "strong_structured_weak_semantic",
+          "relevance": 2,
+          "structured_score": 100.0,
+          "semantic_score": 0.5276968556240558,
+          "compatibility_score": 88.1924213906014,
+          "evidence_coverage": 100.0,
+          "hybrid_score": 88.1924213906014
+        }
+      ],
+      "methods": {
+        "structured": {
+          "metrics": {
+            "candidate_count": 10,
+            "relevant_candidate_count": 5,
+            "precision_at_1": 1.0,
+            "ndcg_at_1": 1.0,
+            "precision_at_3": 1.0,
+            "recall_at_3": 0.6,
+            "ndcg_at_3": 0.9514426589871553,
+            "precision_at_5": 0.8,
+            "recall_at_5": 0.8,
+            "ndcg_at_5": 0.8955428290491828,
+            "mrr": 1.0
+          },
+          "ranked_candidate_ids": [
+            91,
+            97,
+            100,
+            92,
+            96,
+            94,
+            95,
+            98,
+            93,
+            99
+          ]
+        },
+        "semantic": {
+          "metrics": {
+            "candidate_count": 10,
+            "relevant_candidate_count": 5,
+            "precision_at_1": 1.0,
+            "ndcg_at_1": 0.3333333333333333,
+            "precision_at_3": 1.0,
+            "recall_at_3": 0.6,
+            "ndcg_at_3": 0.6291344046077069,
+            "precision_at_5": 0.6,
+            "recall_at_5": 0.6,
+            "ndcg_at_5": 0.5463148455053497,
+            "mrr": 1.0
+          },
+          "ranked_candidate_ids": [
+            97,
+            91,
+            92,
+            95,
+            96,
+            98,
+            94,
+            93,
+            99,
+            100
+          ]
+        },
+        "hybrid": {
+          "metrics": {
+            "candidate_count": 10,
+            "relevant_candidate_count": 5,
+            "precision_at_1": 1.0,
+            "ndcg_at_1": 0.3333333333333333,
+            "precision_at_3": 1.0,
+            "recall_at_3": 0.6,
+            "ndcg_at_3": 0.6291344046077069,
+            "precision_at_5": 0.8,
+            "recall_at_5": 0.8,
+            "ndcg_at_5": 0.7543604792360173,
+            "mrr": 1.0
+          },
+          "ranked_candidate_ids": [
+            97,
+            91,
+            92,
+            100,
+            96,
+            98,
+            95,
+            94,
+            93,
+            99
+          ]
+        }
+      }
+    }
+  ],
+  "aggregate": {
+    "structured": {
+      "precision_at_1": 1.0,
+      "precision_at_3": 1.0,
+      "precision_at_5": 0.7,
+      "recall_at_3": 0.6,
+      "recall_at_5": 0.7,
+      "ndcg_at_3": 0.9757213294935777,
+      "ndcg_at_5": 0.8819511712698939,
+      "mrr": 1.0
+    },
+    "semantic": {
+      "precision_at_1": 0.5,
+      "precision_at_3": 0.5666666666666667,
+      "precision_at_5": 0.52,
+      "recall_at_3": 0.33999999999999997,
+      "recall_at_5": 0.52,
+      "ndcg_at_3": 0.38145672023038535,
+      "ndcg_at_5": 0.4192776991536202,
+      "mrr": 0.675
+    },
+    "hybrid": {
+      "precision_at_1": 1.0,
+      "precision_at_3": 0.9,
+      "precision_at_5": 0.76,
+      "recall_at_3": 0.54,
+      "recall_at_5": 0.76,
+      "ndcg_at_3": 0.7253870526037798,
+      "ndcg_at_5": 0.8011511287403101,
+      "mrr": 1.0
+    }
+  },
+  "limitations": "Synthetic, authored profiles are diagnostic examples, not real-world ground truth or a statistically representative sample."
+}

@@ -1,0 +1,92 @@
+erDiagram
+    USERS {
+        int id PK
+        string full_name
+        string email UK
+        string hashed_password
+        string role
+        boolean is_active
+        datetime created_at
+    }
+
+    STARTUP_PROFILES {
+        int id PK
+        int user_id FK,UK
+        string startup_name
+        text description
+        string industry
+        string funding_stage
+        decimal funding_required
+        string funding_required_currency
+        string location
+        boolean is_discoverable
+        datetime created_at
+        datetime updated_at
+    }
+
+    INVESTOR_PROFILES {
+        int id PK
+        int user_id FK,UK
+        string investor_name
+        string investor_type
+        text description
+        text preferred_sectors
+        text preferred_stages
+        decimal min_investment
+        string min_investment_currency
+        decimal max_investment
+        string max_investment_currency
+        string preferred_geography
+        boolean is_discoverable
+        datetime created_at
+        datetime updated_at
+    }
+
+    CONNECTIONS {
+        int id PK
+        int startup_user_id FK
+        int investor_user_id FK
+        int initiated_by_user_id FK
+        string status
+        text request_message
+        datetime created_at
+        datetime updated_at
+        datetime responded_at
+        datetime disconnected_at
+    }
+
+    RECOMMENDATION_FEEDBACK {
+        int id PK
+        int requester_user_id FK
+        int candidate_user_id FK
+        int candidate_profile_id
+        string feedback_value
+        string reason
+        text comment
+        string scoring_version
+        datetime created_at
+        datetime updated_at
+    }
+
+    NOTIFICATIONS {
+        int id PK
+        int recipient_user_id FK
+        int actor_user_id FK
+        int connection_id FK
+        string type
+        string title
+        text message
+        boolean is_read
+        datetime created_at
+    }
+
+    USERS ||--o| STARTUP_PROFILES : owns
+    USERS ||--o| INVESTOR_PROFILES : owns
+    USERS ||--o{ CONNECTIONS : startup_participant
+    USERS ||--o{ CONNECTIONS : investor_participant
+    USERS ||--o{ CONNECTIONS : initiator
+    USERS ||--o{ RECOMMENDATION_FEEDBACK : requester
+    USERS ||--o{ RECOMMENDATION_FEEDBACK : candidate
+    USERS ||--o{ NOTIFICATIONS : recipient
+    USERS o|--o{ NOTIFICATIONS : actor
+    CONNECTIONS o|--o{ NOTIFICATIONS : related_to

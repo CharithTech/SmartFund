@@ -1,0 +1,47 @@
+@startuml
+left to right direction
+actor Startup
+actor Investor
+actor Admin
+
+rectangle SmartFund {
+  usecase "Sign in" as UC_Login
+  usecase "Manage startup profile" as UC_StartupProfile
+  usecase "Discover investors" as UC_InvestorDiscovery
+  usecase "Review ranked matches" as UC_StartupMatches
+  usecase "Request/manage connections" as UC_StartupConnections
+  usecase "Submit recommendation feedback" as UC_StartupFeedback
+  usecase "Manage investor profile" as UC_InvestorProfile
+  usecase "Discover startups" as UC_StartupDiscovery
+  usecase "Review ranked matches " as UC_InvestorMatches
+  usecase "Request/manage connections " as UC_InvestorConnections
+  usecase "Submit recommendation feedback " as UC_InvestorFeedback
+  usecase "Request AI Match Insights" as UC_Insights
+  usecase "Review users and profiles" as UC_AdminReview
+  usecase "Activate/deactivate accounts" as UC_AdminAccounts
+  usecase "View dashboard statistics" as UC_AdminStats
+  usecase "Diagnose/reconcile vectors" as UC_AdminVectors
+}
+
+Startup --> UC_Login
+Startup --> UC_StartupProfile
+Startup --> UC_InvestorDiscovery
+Startup --> UC_StartupMatches
+Startup --> UC_StartupConnections
+Startup --> UC_StartupFeedback
+Startup --> UC_Insights
+
+Investor --> UC_Login
+Investor --> UC_InvestorProfile
+Investor --> UC_StartupDiscovery
+Investor --> UC_InvestorMatches
+Investor --> UC_InvestorConnections
+Investor --> UC_InvestorFeedback
+Investor --> UC_Insights
+
+Admin --> UC_Login
+Admin --> UC_AdminReview
+Admin --> UC_AdminAccounts
+Admin --> UC_AdminStats
+Admin --> UC_AdminVectors
+@enduml

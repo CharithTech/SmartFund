@@ -1,0 +1,93 @@
+classDiagram
+    class User {
+      +int id
+      +string full_name
+      +string email
+      +string role
+      +bool is_active
+    }
+    class StartupProfile {
+      +int id
+      +int user_id
+      +string industry
+      +string funding_stage
+      +decimal funding_required
+      +string funding_required_currency
+      +bool is_discoverable
+    }
+    class InvestorProfile {
+      +int id
+      +int user_id
+      +string investor_type
+      +string preferred_sectors
+      +string preferred_stages
+      +decimal min_investment
+      +decimal max_investment
+      +bool is_discoverable
+    }
+    class Connection {
+      +int startup_user_id
+      +int investor_user_id
+      +int initiated_by_user_id
+      +string status
+      +datetime responded_at
+      +datetime disconnected_at
+    }
+    class RecommendationFeedback {
+      +int requester_user_id
+      +int candidate_user_id
+      +string feedback_value
+      +string reason
+      +string scoring_version
+    }
+    class Notification {
+      +int recipient_user_id
+      +int actor_user_id
+      +int connection_id
+      +string type
+      +bool is_read
+    }
+    class SemanticMatcher {
+      +load()
+      +embed(text)
+    }
+    class EmbeddingStore {
+      +get(profile_type, profile_id, text)
+      +upsert(profile_type, profile_id, text, embedding)
+      +delete(profile_type, profile_id)
+      +count(profile_type)
+    }
+    class ChromaClientManager {
+      +get_client()
+    }
+    class MatchingModule {
+      <<module>>
+      +aggregate_result(candidate, requester, semantic, direction, store)
+      +cosine_similarity(left, right)
+    }
+    class StructuredMatchingModule {
+      <<module>>
+      +sector_factor(startup, investor)
+      +stage_factor(startup, investor)
+      +financial_factor(startup, investor)
+      +geography_factor(startup, investor)
+    }
+    class GeminiExplanationModule {
+      <<module>>
+      +sanitize_evidence(requester_role, candidate_role, result)
+      +generate_explanation(requester_id, candidate_id, roles, result)
+      +deterministic_explanation(payload)
+    }
+
+    User "1" --> "0..1" StartupProfile : owns
+    User "1" --> "0..1" InvestorProfile : owns
+    User "1" --> "0..*" Connection : startup participant
+    User "1" --> "0..*" Connection : investor participant
+    User "1" --> "0..*" RecommendationFeedback : requester/candidate
+    User "1" --> "0..*" Notification : recipient/actor
+    Connection "1" --> "0..*" Notification : may generate
+    MatchingModule ..> StructuredMatchingModule : scores factors
+    MatchingModule ..> SemanticMatcher : embeds text
+    MatchingModule ..> EmbeddingStore : reuses candidate vectors
+    EmbeddingStore --> ChromaClientManager : persists vectors
+    GeminiExplanationModule ..> MatchingModule : consumes factor evidence

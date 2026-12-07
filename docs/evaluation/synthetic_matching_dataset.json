@@ -1,0 +1,1631 @@
+{
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "label_method": "Predefined binary labels assigned before semantic or structured ranking; labels reflect the synthetic fit pattern.",
+  "scenarios": [
+    {
+      "scenario_id": 1,
+      "direction": "startup-to-investor",
+      "pattern": "strong-overall",
+      "requester": {
+        "industry": "SaaS",
+        "description": "cloud software platform",
+        "business_model": "subscription",
+        "funding_stage": "Seed",
+        "traction_details": "recurring customer growth",
+        "location": "India",
+        "funding_required": "1000000",
+        "funding_required_currency": "INR"
+      },
+      "candidates": [
+        {
+          "candidate_id": 1,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 1
+        },
+        {
+          "candidate_id": 2,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "Retail",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 3,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Series A",
+            "preferred_geography": "India",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 4,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "2000000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 5,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "400000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 6,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Seed",
+            "preferred_geography": "US",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 7,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": null,
+            "preferred_stages": null,
+            "preferred_geography": null,
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 8,
+          "profile": {
+            "investor_type": "VC",
+            "description": "cloud enterprise software investor",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 9,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 1
+        },
+        {
+          "candidate_id": 10,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "Retail",
+            "preferred_stages": "Series A",
+            "preferred_geography": "US",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": 2,
+      "direction": "investor-to-startup",
+      "pattern": "sector-mismatch",
+      "requester": {
+        "investor_type": "VC",
+        "description": "technology investor",
+        "preferred_sectors": "SaaS",
+        "preferred_stages": "Seed",
+        "preferred_geography": "India",
+        "min_investment": "500000",
+        "min_investment_currency": "INR",
+        "max_investment": "2000000",
+        "max_investment_currency": "INR"
+      },
+      "candidates": [
+        {
+          "candidate_id": 11,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Seed",
+            "traction_details": "recurring customer growth",
+            "location": "India",
+            "funding_required": "1000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 1
+        },
+        {
+          "candidate_id": 12,
+          "profile": {
+            "industry": "Retail",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Seed",
+            "traction_details": "recurring customer growth",
+            "location": "India",
+            "funding_required": "1000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 13,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Series A",
+            "traction_details": "recurring customer growth",
+            "location": "India",
+            "funding_required": "1000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 14,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Seed",
+            "traction_details": "recurring customer growth",
+            "location": "India",
+            "funding_required": "5000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 15,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Seed",
+            "traction_details": "recurring customer growth",
+            "location": "India",
+            "funding_required": "400000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 16,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Seed",
+            "traction_details": "recurring customer growth",
+            "location": "US",
+            "funding_required": "1000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 17,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": null,
+            "funding_stage": "Seed",
+            "traction_details": null,
+            "location": "India",
+            "funding_required": "1000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 18,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Seed",
+            "traction_details": "recurring customer growth",
+            "location": "India",
+            "funding_required": "1000000",
+            "funding_required_currency": null
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 19,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Seed",
+            "traction_details": "recurring customer growth",
+            "location": "India",
+            "funding_required": "1000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 1
+        },
+        {
+          "candidate_id": 20,
+          "profile": {
+            "industry": "Retail",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Series A",
+            "traction_details": "recurring customer growth",
+            "location": "US",
+            "funding_required": "1000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": 3,
+      "direction": "startup-to-investor",
+      "pattern": "stage-mismatch",
+      "requester": {
+        "industry": "SaaS",
+        "description": "cloud software platform",
+        "business_model": "subscription",
+        "funding_stage": "Seed",
+        "traction_details": "recurring customer growth",
+        "location": "India",
+        "funding_required": "1000000",
+        "funding_required_currency": "INR"
+      },
+      "candidates": [
+        {
+          "candidate_id": 21,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 1
+        },
+        {
+          "candidate_id": 22,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "Retail",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 23,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Series A",
+            "preferred_geography": "India",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 24,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "2000000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 25,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "400000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 26,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Seed",
+            "preferred_geography": "US",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 27,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": null,
+            "preferred_stages": null,
+            "preferred_geography": null,
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 28,
+          "profile": {
+            "investor_type": "VC",
+            "description": "cloud enterprise software investor",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 29,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 1
+        },
+        {
+          "candidate_id": 30,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "Retail",
+            "preferred_stages": "Series A",
+            "preferred_geography": "US",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": 4,
+      "direction": "investor-to-startup",
+      "pattern": "financial-incompatible",
+      "requester": {
+        "investor_type": "VC",
+        "description": "technology investor",
+        "preferred_sectors": "SaaS",
+        "preferred_stages": "Seed",
+        "preferred_geography": "India",
+        "min_investment": "500000",
+        "min_investment_currency": "INR",
+        "max_investment": "2000000",
+        "max_investment_currency": "INR"
+      },
+      "candidates": [
+        {
+          "candidate_id": 31,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Seed",
+            "traction_details": "recurring customer growth",
+            "location": "India",
+            "funding_required": "1000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 1
+        },
+        {
+          "candidate_id": 32,
+          "profile": {
+            "industry": "Retail",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Seed",
+            "traction_details": "recurring customer growth",
+            "location": "India",
+            "funding_required": "1000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 33,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Series A",
+            "traction_details": "recurring customer growth",
+            "location": "India",
+            "funding_required": "1000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 34,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Seed",
+            "traction_details": "recurring customer growth",
+            "location": "India",
+            "funding_required": "5000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 35,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Seed",
+            "traction_details": "recurring customer growth",
+            "location": "India",
+            "funding_required": "400000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 36,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Seed",
+            "traction_details": "recurring customer growth",
+            "location": "US",
+            "funding_required": "1000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 37,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": null,
+            "funding_stage": "Seed",
+            "traction_details": null,
+            "location": "India",
+            "funding_required": "1000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 38,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Seed",
+            "traction_details": "recurring customer growth",
+            "location": "India",
+            "funding_required": "1000000",
+            "funding_required_currency": null
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 39,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Seed",
+            "traction_details": "recurring customer growth",
+            "location": "India",
+            "funding_required": "1000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 1
+        },
+        {
+          "candidate_id": 40,
+          "profile": {
+            "industry": "Retail",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Series A",
+            "traction_details": "recurring customer growth",
+            "location": "US",
+            "funding_required": "1000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": 5,
+      "direction": "startup-to-investor",
+      "pattern": "partial-investment",
+      "requester": {
+        "industry": "SaaS",
+        "description": "cloud software platform",
+        "business_model": "subscription",
+        "funding_stage": "Seed",
+        "traction_details": "recurring customer growth",
+        "location": "India",
+        "funding_required": "1000000",
+        "funding_required_currency": "INR"
+      },
+      "candidates": [
+        {
+          "candidate_id": 41,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 1
+        },
+        {
+          "candidate_id": 42,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "Retail",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 43,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Series A",
+            "preferred_geography": "India",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 44,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "2000000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 45,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "400000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 1
+        },
+        {
+          "candidate_id": 46,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Seed",
+            "preferred_geography": "US",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 47,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": null,
+            "preferred_stages": null,
+            "preferred_geography": null,
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 48,
+          "profile": {
+            "investor_type": "VC",
+            "description": "cloud enterprise software investor",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 49,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 1
+        },
+        {
+          "candidate_id": 50,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "Retail",
+            "preferred_stages": "Series A",
+            "preferred_geography": "US",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": 6,
+      "direction": "investor-to-startup",
+      "pattern": "geographic-mismatch",
+      "requester": {
+        "investor_type": "VC",
+        "description": "technology investor",
+        "preferred_sectors": "SaaS",
+        "preferred_stages": "Seed",
+        "preferred_geography": "India",
+        "min_investment": "500000",
+        "min_investment_currency": "INR",
+        "max_investment": "2000000",
+        "max_investment_currency": "INR"
+      },
+      "candidates": [
+        {
+          "candidate_id": 51,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Seed",
+            "traction_details": "recurring customer growth",
+            "location": "India",
+            "funding_required": "1000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 1
+        },
+        {
+          "candidate_id": 52,
+          "profile": {
+            "industry": "Retail",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Seed",
+            "traction_details": "recurring customer growth",
+            "location": "India",
+            "funding_required": "1000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 53,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Series A",
+            "traction_details": "recurring customer growth",
+            "location": "India",
+            "funding_required": "1000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 54,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Seed",
+            "traction_details": "recurring customer growth",
+            "location": "India",
+            "funding_required": "5000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 55,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Seed",
+            "traction_details": "recurring customer growth",
+            "location": "India",
+            "funding_required": "400000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 56,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Seed",
+            "traction_details": "recurring customer growth",
+            "location": "US",
+            "funding_required": "1000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 57,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": null,
+            "funding_stage": "Seed",
+            "traction_details": null,
+            "location": "India",
+            "funding_required": "1000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 58,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Seed",
+            "traction_details": "recurring customer growth",
+            "location": "India",
+            "funding_required": "1000000",
+            "funding_required_currency": null
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 59,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Seed",
+            "traction_details": "recurring customer growth",
+            "location": "India",
+            "funding_required": "1000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 1
+        },
+        {
+          "candidate_id": 60,
+          "profile": {
+            "industry": "Retail",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Series A",
+            "traction_details": "recurring customer growth",
+            "location": "US",
+            "funding_required": "1000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": 7,
+      "direction": "startup-to-investor",
+      "pattern": "missing-optional-preferences",
+      "requester": {
+        "industry": "SaaS",
+        "description": "cloud software platform",
+        "business_model": "subscription",
+        "funding_stage": "Seed",
+        "traction_details": "recurring customer growth",
+        "location": "India",
+        "funding_required": "1000000",
+        "funding_required_currency": "INR"
+      },
+      "candidates": [
+        {
+          "candidate_id": 61,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 1
+        },
+        {
+          "candidate_id": 62,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "Retail",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 63,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Series A",
+            "preferred_geography": "India",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 64,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "2000000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 65,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "400000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 66,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Seed",
+            "preferred_geography": "US",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 67,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": null,
+            "preferred_stages": null,
+            "preferred_geography": null,
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 68,
+          "profile": {
+            "investor_type": "VC",
+            "description": "cloud enterprise software investor",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 69,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 1
+        },
+        {
+          "candidate_id": 70,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "Retail",
+            "preferred_stages": "Series A",
+            "preferred_geography": "US",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": 8,
+      "direction": "investor-to-startup",
+      "pattern": "unverified-currency",
+      "requester": {
+        "investor_type": "VC",
+        "description": "technology investor",
+        "preferred_sectors": "SaaS",
+        "preferred_stages": "Seed",
+        "preferred_geography": "India",
+        "min_investment": "500000",
+        "min_investment_currency": "INR",
+        "max_investment": "2000000",
+        "max_investment_currency": "INR"
+      },
+      "candidates": [
+        {
+          "candidate_id": 71,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Seed",
+            "traction_details": "recurring customer growth",
+            "location": "India",
+            "funding_required": "1000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 1
+        },
+        {
+          "candidate_id": 72,
+          "profile": {
+            "industry": "Retail",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Seed",
+            "traction_details": "recurring customer growth",
+            "location": "India",
+            "funding_required": "1000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 73,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Series A",
+            "traction_details": "recurring customer growth",
+            "location": "India",
+            "funding_required": "1000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 74,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Seed",
+            "traction_details": "recurring customer growth",
+            "location": "India",
+            "funding_required": "5000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 75,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Seed",
+            "traction_details": "recurring customer growth",
+            "location": "India",
+            "funding_required": "400000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 76,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Seed",
+            "traction_details": "recurring customer growth",
+            "location": "US",
+            "funding_required": "1000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 77,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": null,
+            "funding_stage": "Seed",
+            "traction_details": null,
+            "location": "India",
+            "funding_required": "1000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 78,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Seed",
+            "traction_details": "recurring customer growth",
+            "location": "India",
+            "funding_required": "1000000",
+            "funding_required_currency": null
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 79,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Seed",
+            "traction_details": "recurring customer growth",
+            "location": "India",
+            "funding_required": "1000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 1
+        },
+        {
+          "candidate_id": 80,
+          "profile": {
+            "industry": "Retail",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Series A",
+            "traction_details": "recurring customer growth",
+            "location": "US",
+            "funding_required": "1000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": 9,
+      "direction": "startup-to-investor",
+      "pattern": "strong-semantic-weak-structured",
+      "requester": {
+        "industry": "SaaS",
+        "description": "cloud software platform",
+        "business_model": "subscription",
+        "funding_stage": "Seed",
+        "traction_details": "recurring customer growth",
+        "location": "India",
+        "funding_required": "1000000",
+        "funding_required_currency": "INR"
+      },
+      "candidates": [
+        {
+          "candidate_id": 81,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 1
+        },
+        {
+          "candidate_id": 82,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "Retail",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 83,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Series A",
+            "preferred_geography": "India",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 84,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "2000000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 85,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "400000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 86,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Seed",
+            "preferred_geography": "US",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 87,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": null,
+            "preferred_stages": null,
+            "preferred_geography": null,
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 88,
+          "profile": {
+            "investor_type": "VC",
+            "description": "cloud enterprise software investor",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 89,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 1
+        },
+        {
+          "candidate_id": 90,
+          "profile": {
+            "investor_type": "VC",
+            "description": "technology investor",
+            "preferred_sectors": "Retail",
+            "preferred_stages": "Series A",
+            "preferred_geography": "US",
+            "min_investment": "500000",
+            "min_investment_currency": "INR",
+            "max_investment": "2000000",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0
+        }
+      ]
+    },
+    {
+      "scenario_id": 10,
+      "direction": "investor-to-startup",
+      "pattern": "strong-structured-weak-semantic",
+      "requester": {
+        "investor_type": "VC",
+        "description": "technology investor",
+        "preferred_sectors": "SaaS",
+        "preferred_stages": "Seed",
+        "preferred_geography": "India",
+        "min_investment": "500000",
+        "min_investment_currency": "INR",
+        "max_investment": "2000000",
+        "max_investment_currency": "INR"
+      },
+      "candidates": [
+        {
+          "candidate_id": 91,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Seed",
+            "traction_details": "recurring customer growth",
+            "location": "India",
+            "funding_required": "1000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 1
+        },
+        {
+          "candidate_id": 92,
+          "profile": {
+            "industry": "Retail",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Seed",
+            "traction_details": "recurring customer growth",
+            "location": "India",
+            "funding_required": "1000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 93,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Series A",
+            "traction_details": "recurring customer growth",
+            "location": "India",
+            "funding_required": "1000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 94,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Seed",
+            "traction_details": "recurring customer growth",
+            "location": "India",
+            "funding_required": "5000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 95,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Seed",
+            "traction_details": "recurring customer growth",
+            "location": "India",
+            "funding_required": "400000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 96,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Seed",
+            "traction_details": "recurring customer growth",
+            "location": "US",
+            "funding_required": "1000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 97,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": null,
+            "funding_stage": "Seed",
+            "traction_details": null,
+            "location": "India",
+            "funding_required": "1000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 98,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Seed",
+            "traction_details": "recurring customer growth",
+            "location": "India",
+            "funding_required": "1000000",
+            "funding_required_currency": null
+          },
+          "relevance": 0
+        },
+        {
+          "candidate_id": 99,
+          "profile": {
+            "industry": "SaaS",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Seed",
+            "traction_details": "recurring customer growth",
+            "location": "India",
+            "funding_required": "1000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 1
+        },
+        {
+          "candidate_id": 100,
+          "profile": {
+            "industry": "Retail",
+            "description": "cloud software platform",
+            "business_model": "subscription",
+            "funding_stage": "Series A",
+            "traction_details": "recurring customer growth",
+            "location": "US",
+            "funding_required": "1000000",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0
+        }
+      ]
+    }
+  ]
+}

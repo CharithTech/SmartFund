@@ -1,0 +1,33 @@
+sequenceDiagram
+    actor User
+    participant UI as MatchesPage
+    participant API as FastAPI matching route
+    participant DB as PostgreSQL
+    participant Match as Matching services
+    participant Model as Sentence Transformer
+    participant Chroma as Persistent ChromaDB
+
+    User->>UI: Open Matches
+    UI->>API: GET /api/{role}/matches?limit&offset + JWT
+    API->>DB: Load caller profile
+    API->>DB: Select active, discoverable, opposite-role profiles
+    DB-->>API: Eligible candidates
+    loop Each eligible candidate
+        API->>Match: Score structured factors and semantic factor
+        Match->>Model: Embed requester text
+        Match->>Chroma: Get candidate vector by ID and fingerprint
+        alt Valid candidate vector exists
+            Chroma-->>Match: Reused 384-dimensional vector
+        else Missing or stale vector
+            Match->>Model: Embed candidate text
+            Model-->>Match: Normalized vector
+            Match->>Chroma: Upsert vector and versioned metadata
+        end
+        Match-->>API: Compatibility, coverage, ranking score, factors
+    end
+    API->>API: Sort with production tie-breaks and paginate
+    API-->>UI: MatchResponse
+    UI-->>User: Ranked matches and factor details
+
+    Note over DB,Chroma: PostgreSQL, not Chroma, is the candidate eligibility authority.
+    Note over Match,Chroma: No nearest-neighbor candidate query is performed.

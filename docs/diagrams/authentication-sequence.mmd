@@ -1,0 +1,26 @@
+sequenceDiagram
+    actor User
+    participant UI as React LoginPage
+    participant Auth as AuthContext/authService
+    participant API as FastAPI auth routes
+    participant DB as PostgreSQL
+    participant Store as sessionStorage
+
+    User->>UI: Submit email and password
+    UI->>Auth: signIn(email, password)
+    Auth->>API: POST /api/auth/login
+    API->>DB: Find user by email
+    DB-->>API: User row and password hash
+    API->>API: Verify bcrypt_sha256 and active state
+    API-->>Auth: Signed bearer JWT
+    Auth->>Store: Store access token
+    Auth->>API: GET /api/auth/me with bearer token
+    API->>API: Decode JWT and require active user
+    API->>DB: Load current user by subject
+    DB-->>API: User profile and role
+    API-->>Auth: Validated public user response
+    Auth-->>UI: Set authenticated user and role
+    UI-->>User: Navigate to role workspace
+
+    Note over API,DB: Role-specific API authorization is enforced server-side.
+    Note over Auth,Store: Token storage is session-scoped, not persistent local storage.

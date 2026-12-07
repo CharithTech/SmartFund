@@ -1,0 +1,15 @@
+stateDiagram-v2
+    [*] --> Pending: Opposite-role request accepted
+    Pending --> Accepted: Recipient accepts
+    Pending --> Declined: Recipient declines
+    Pending --> Withdrawn: Sender withdraws
+    Accepted --> Disconnected: Either participant disconnects
+    Declined --> [*]
+    Withdrawn --> [*]
+    Disconnected --> [*]
+
+    note right of Pending
+        One active pending/accepted relationship per pair.
+        State transitions lock the connection row.
+        Notifications are written in the same DB transaction.
+    end note

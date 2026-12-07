@@ -1,0 +1,20 @@
+flowchart LR
+    browser[User browser]
+    frontend[React/Vite frontend<br/>development server or built static files]
+    backend[FastAPI/Uvicorn process]
+    postgres[(PostgreSQL server)]
+    disk[(Persistent local ChromaDB directory)]
+    model[Sentence Transformer model files<br/>local inference]
+    provider[Optional external Gemini API]
+
+    browser -->|HTTP in local development<br/>HTTPS required in production| frontend
+    frontend -->|JSON + bearer JWT<br/>configured API base URL| backend
+    backend <-->|SQLAlchemy connection<br/>TLS required for remote production DB| postgres
+    backend <-->|PersistentClient filesystem access| disk
+    backend --> model
+    backend -. explicit AI explanation request .-> provider
+
+    note1["No hosting provider, reverse proxy, TLS termination,<br/>or production secret manager is configured in this project."]
+    note2["Chroma storage is local/single-process in this design;<br/>persistent storage must be backed up and kept on durable storage."]
+    frontend --- note1
+    disk --- note2

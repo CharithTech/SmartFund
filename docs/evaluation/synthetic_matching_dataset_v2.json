@@ -1,0 +1,1828 @@
+{
+  "dataset_version": 2,
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "label_method": "Authored before ranking from the explicit business-fit rubric; labels do not use model scores or matching-engine outputs.",
+  "label_rubric": {
+    "0": "Incompatible: an explicit sector, stage, financial, or geographic conflict outweighs semantic wording.",
+    "1": "Plausible but incomplete/partial: no decisive contradiction, but funding coverage or required evidence is partial or unverified.",
+    "2": "Strong business fit: verified sector, stage, geographic, and financial alignment; semantic text is not used to assign the label."
+  },
+  "limitations": "Synthetic, authored profiles are diagnostic examples, not real-world ground truth or a statistically representative sample.",
+  "scenarios": [
+    {
+      "scenario_id": 1,
+      "direction": "startup-to-investor",
+      "requester": {
+        "industry": "FinTech",
+        "description": "Mobile payments and fraud detection for regional banks.",
+        "business_model": "B2B SaaS",
+        "funding_stage": "Seed",
+        "traction_details": "Growing transaction volume across small banks.",
+        "location": "India",
+        "funding_required": "1200000",
+        "funding_required_currency": "INR"
+      },
+      "candidates": [
+        {
+          "candidate_id": 1,
+          "case": "strong_overall",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for FinTech teams at Seed, supporting Mobile payments and fraud detection for regional banks. in India.",
+            "preferred_sectors": "FinTech",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "240000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "1800000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 2,
+          "relevance_rationale": "Verified sector, stage, location, and funding range all align with the requester."
+        },
+        {
+          "candidate_id": 2,
+          "case": "partial_funding",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for FinTech teams at Seed, supporting Mobile payments and fraud detection for regional banks. in India.",
+            "preferred_sectors": "FinTech",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "120000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "720000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 1,
+          "relevance_rationale": "Sector, stage, and geography align; the verified maximum can fund only part of the need."
+        },
+        {
+          "candidate_id": 3,
+          "case": "sector_mismatch",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for FinTech teams at Seed, supporting Mobile payments and fraud detection for regional banks. in India.",
+            "preferred_sectors": "Retail",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "240000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "1800000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "The candidate's explicit sector focus conflicts with the requester's sector."
+        },
+        {
+          "candidate_id": 4,
+          "case": "stage_mismatch",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for FinTech teams at Seed, supporting Mobile payments and fraud detection for regional banks. in India.",
+            "preferred_sectors": "FinTech",
+            "preferred_stages": "Pre-Seed",
+            "preferred_geography": "India",
+            "min_investment": "240000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "1800000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "The candidate's explicit stage focus conflicts with the requester's stage."
+        },
+        {
+          "candidate_id": 5,
+          "case": "financial_incompatibility",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for FinTech teams at Seed, supporting Mobile payments and fraud detection for regional banks. in India.",
+            "preferred_sectors": "FinTech",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "1800000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "2400000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "Verified minimum/maximum bounds cannot support the requested amount."
+        },
+        {
+          "candidate_id": 6,
+          "case": "geographic_mismatch",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for FinTech teams at Seed, supporting Mobile payments and fraud detection for regional banks. in India.",
+            "preferred_sectors": "FinTech",
+            "preferred_stages": "Seed",
+            "preferred_geography": "United Kingdom",
+            "min_investment": "240000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "1800000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "The candidate explicitly restricts geography away from the requester."
+        },
+        {
+          "candidate_id": 7,
+          "case": "missing_optional_evidence",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for FinTech teams at Seed, supporting Mobile payments and fraud detection for regional banks. in India.",
+            "preferred_sectors": null,
+            "preferred_stages": null,
+            "preferred_geography": null,
+            "min_investment": "240000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "1800000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 1,
+          "relevance_rationale": "No explicit fit conflict exists, but optional profile/preferences are absent, so confidence is limited."
+        },
+        {
+          "candidate_id": 8,
+          "case": "unverified_currency",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for FinTech teams at Seed, supporting Mobile payments and fraud detection for regional banks. in India.",
+            "preferred_sectors": "FinTech",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "240000.00",
+            "min_investment_currency": null,
+            "max_investment": "1800000.00",
+            "max_investment_currency": null
+          },
+          "relevance": 1,
+          "relevance_rationale": "Other fit dimensions align, but currency is unverified, so financial fit cannot be confirmed."
+        },
+        {
+          "candidate_id": 9,
+          "case": "strong_semantic_weak_structured",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Backing FinTech founders building Mobile payments and fraud detection for regional banks. at the Seed stage in India.",
+            "preferred_sectors": "Retail",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "240000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "1800000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "Description echoes the request, but the explicit sector preference conflicts; narrative similarity cannot override that conflict."
+        },
+        {
+          "candidate_id": 10,
+          "case": "strong_structured_weak_semantic",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Asset financing for municipal water pumps, industrial valves, and bulk materials equipment leasing.",
+            "preferred_sectors": "FinTech",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "240000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "1800000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 2,
+          "relevance_rationale": "Verified sector, stage, geography, and funding fit; an unrelated description is not itself a business incompatibility."
+        }
+      ]
+    },
+    {
+      "scenario_id": 2,
+      "direction": "investor-to-startup",
+      "requester": {
+        "investor_type": "VC",
+        "description": "HealthTech investor funding clinical workflow and diagnostics businesses.",
+        "preferred_sectors": "HealthTech",
+        "preferred_stages": "Series A",
+        "preferred_geography": "United States",
+        "min_investment": "1000000",
+        "min_investment_currency": "INR",
+        "max_investment": "5000000",
+        "max_investment_currency": "INR"
+      },
+      "candidates": [
+        {
+          "candidate_id": 11,
+          "case": "strong_overall",
+          "profile": {
+            "industry": "HealthTech",
+            "description": "HealthTech company building products for HealthTech investor funding clinical workflow and diagnostics businesses. customers in United States.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Series A",
+            "traction_details": "Early customer adoption in HealthTech.",
+            "location": "United States",
+            "funding_required": "3000000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 2,
+          "relevance_rationale": "Verified sector, stage, location, and funding range all align with the requester."
+        },
+        {
+          "candidate_id": 12,
+          "case": "partial_funding",
+          "profile": {
+            "industry": "HealthTech",
+            "description": "HealthTech company building products for HealthTech investor funding clinical workflow and diagnostics businesses. customers in United States.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Series A",
+            "traction_details": "Early customer adoption in HealthTech.",
+            "location": "United States",
+            "funding_required": "6250000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 1,
+          "relevance_rationale": "Sector, stage, and geography align; the verified maximum can fund only part of the need."
+        },
+        {
+          "candidate_id": 13,
+          "case": "sector_mismatch",
+          "profile": {
+            "industry": "Retail",
+            "description": "HealthTech company building products for HealthTech investor funding clinical workflow and diagnostics businesses. customers in United States.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Series A",
+            "traction_details": "Early customer adoption in HealthTech.",
+            "location": "United States",
+            "funding_required": "3000000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "The candidate's explicit sector focus conflicts with the requester's sector."
+        },
+        {
+          "candidate_id": 14,
+          "case": "stage_mismatch",
+          "profile": {
+            "industry": "HealthTech",
+            "description": "HealthTech company building products for HealthTech investor funding clinical workflow and diagnostics businesses. customers in United States.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Pre-Seed",
+            "traction_details": "Early customer adoption in HealthTech.",
+            "location": "United States",
+            "funding_required": "3000000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "The candidate's explicit stage focus conflicts with the requester's stage."
+        },
+        {
+          "candidate_id": 15,
+          "case": "financial_incompatibility",
+          "profile": {
+            "industry": "HealthTech",
+            "description": "HealthTech company building products for HealthTech investor funding clinical workflow and diagnostics businesses. customers in United States.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Series A",
+            "traction_details": "Early customer adoption in HealthTech.",
+            "location": "United States",
+            "funding_required": "500000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "Verified minimum/maximum bounds cannot support the requested amount."
+        },
+        {
+          "candidate_id": 16,
+          "case": "geographic_mismatch",
+          "profile": {
+            "industry": "HealthTech",
+            "description": "HealthTech company building products for HealthTech investor funding clinical workflow and diagnostics businesses. customers in United States.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Series A",
+            "traction_details": "Early customer adoption in HealthTech.",
+            "location": "United Kingdom",
+            "funding_required": "3000000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "The candidate explicitly restricts geography away from the requester."
+        },
+        {
+          "candidate_id": 17,
+          "case": "missing_optional_evidence",
+          "profile": {
+            "industry": "HealthTech",
+            "description": "HealthTech company building products for HealthTech investor funding clinical workflow and diagnostics businesses. customers in United States.",
+            "business_model": null,
+            "funding_stage": "Series A",
+            "traction_details": null,
+            "location": "United States",
+            "funding_required": "3000000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 1,
+          "relevance_rationale": "No explicit fit conflict exists, but optional profile/preferences are absent, so confidence is limited."
+        },
+        {
+          "candidate_id": 18,
+          "case": "unverified_currency",
+          "profile": {
+            "industry": "HealthTech",
+            "description": "HealthTech company building products for HealthTech investor funding clinical workflow and diagnostics businesses. customers in United States.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Series A",
+            "traction_details": "Early customer adoption in HealthTech.",
+            "location": "United States",
+            "funding_required": "3000000.00",
+            "funding_required_currency": null
+          },
+          "relevance": 1,
+          "relevance_rationale": "Other fit dimensions align, but currency is unverified, so financial fit cannot be confirmed."
+        },
+        {
+          "candidate_id": 19,
+          "case": "strong_semantic_weak_structured",
+          "profile": {
+            "industry": "Retail",
+            "description": "HealthTech platform for HealthTech investor funding clinical workflow and diagnostics businesses. customers, using modern data tools.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Series A",
+            "traction_details": "Early customer adoption in HealthTech.",
+            "location": "United States",
+            "funding_required": "3000000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "Description echoes the request, but the explicit sector preference conflicts; narrative similarity cannot override that conflict."
+        },
+        {
+          "candidate_id": 20,
+          "case": "strong_structured_weak_semantic",
+          "profile": {
+            "industry": "HealthTech",
+            "description": "Industrial fastener inventory and municipal pump maintenance software for heavy equipment depots.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Series A",
+            "traction_details": "Early customer adoption in HealthTech.",
+            "location": "United States",
+            "funding_required": "3000000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 2,
+          "relevance_rationale": "Verified sector, stage, geography, and funding fit; an unrelated description is not itself a business incompatibility."
+        }
+      ]
+    },
+    {
+      "scenario_id": 3,
+      "direction": "startup-to-investor",
+      "requester": {
+        "industry": "EdTech",
+        "description": "Adaptive learning tools for rural secondary schools.",
+        "business_model": "Annual school licensing",
+        "funding_stage": "Pre-Seed",
+        "traction_details": "Pilot classrooms show improved course completion.",
+        "location": "United States",
+        "funding_required": "650000",
+        "funding_required_currency": "INR"
+      },
+      "candidates": [
+        {
+          "candidate_id": 21,
+          "case": "strong_overall",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for EdTech teams at Pre-Seed, supporting Adaptive learning tools for rural secondary schools. in United States.",
+            "preferred_sectors": "EdTech",
+            "preferred_stages": "Pre-Seed",
+            "preferred_geography": "United States",
+            "min_investment": "130000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "975000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 2,
+          "relevance_rationale": "Verified sector, stage, location, and funding range all align with the requester."
+        },
+        {
+          "candidate_id": 22,
+          "case": "partial_funding",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for EdTech teams at Pre-Seed, supporting Adaptive learning tools for rural secondary schools. in United States.",
+            "preferred_sectors": "EdTech",
+            "preferred_stages": "Pre-Seed",
+            "preferred_geography": "United States",
+            "min_investment": "65000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "390000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 1,
+          "relevance_rationale": "Sector, stage, and geography align; the verified maximum can fund only part of the need."
+        },
+        {
+          "candidate_id": 23,
+          "case": "sector_mismatch",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for EdTech teams at Pre-Seed, supporting Adaptive learning tools for rural secondary schools. in United States.",
+            "preferred_sectors": "Retail",
+            "preferred_stages": "Pre-Seed",
+            "preferred_geography": "United States",
+            "min_investment": "130000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "975000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "The candidate's explicit sector focus conflicts with the requester's sector."
+        },
+        {
+          "candidate_id": 24,
+          "case": "stage_mismatch",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for EdTech teams at Pre-Seed, supporting Adaptive learning tools for rural secondary schools. in United States.",
+            "preferred_sectors": "EdTech",
+            "preferred_stages": "Seed",
+            "preferred_geography": "United States",
+            "min_investment": "130000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "975000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "The candidate's explicit stage focus conflicts with the requester's stage."
+        },
+        {
+          "candidate_id": 25,
+          "case": "financial_incompatibility",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for EdTech teams at Pre-Seed, supporting Adaptive learning tools for rural secondary schools. in United States.",
+            "preferred_sectors": "EdTech",
+            "preferred_stages": "Pre-Seed",
+            "preferred_geography": "United States",
+            "min_investment": "975000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "1300000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "Verified minimum/maximum bounds cannot support the requested amount."
+        },
+        {
+          "candidate_id": 26,
+          "case": "geographic_mismatch",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for EdTech teams at Pre-Seed, supporting Adaptive learning tools for rural secondary schools. in United States.",
+            "preferred_sectors": "EdTech",
+            "preferred_stages": "Pre-Seed",
+            "preferred_geography": "United Kingdom",
+            "min_investment": "130000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "975000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "The candidate explicitly restricts geography away from the requester."
+        },
+        {
+          "candidate_id": 27,
+          "case": "missing_optional_evidence",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for EdTech teams at Pre-Seed, supporting Adaptive learning tools for rural secondary schools. in United States.",
+            "preferred_sectors": null,
+            "preferred_stages": null,
+            "preferred_geography": null,
+            "min_investment": "130000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "975000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 1,
+          "relevance_rationale": "No explicit fit conflict exists, but optional profile/preferences are absent, so confidence is limited."
+        },
+        {
+          "candidate_id": 28,
+          "case": "unverified_currency",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for EdTech teams at Pre-Seed, supporting Adaptive learning tools for rural secondary schools. in United States.",
+            "preferred_sectors": "EdTech",
+            "preferred_stages": "Pre-Seed",
+            "preferred_geography": "United States",
+            "min_investment": "130000.00",
+            "min_investment_currency": null,
+            "max_investment": "975000.00",
+            "max_investment_currency": null
+          },
+          "relevance": 1,
+          "relevance_rationale": "Other fit dimensions align, but currency is unverified, so financial fit cannot be confirmed."
+        },
+        {
+          "candidate_id": 29,
+          "case": "strong_semantic_weak_structured",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Backing EdTech founders building Adaptive learning tools for rural secondary schools. at the Pre-Seed stage in United States.",
+            "preferred_sectors": "Retail",
+            "preferred_stages": "Pre-Seed",
+            "preferred_geography": "United States",
+            "min_investment": "130000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "975000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "Description echoes the request, but the explicit sector preference conflicts; narrative similarity cannot override that conflict."
+        },
+        {
+          "candidate_id": 30,
+          "case": "strong_structured_weak_semantic",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Asset financing for municipal water pumps, industrial valves, and bulk materials equipment leasing.",
+            "preferred_sectors": "EdTech",
+            "preferred_stages": "Pre-Seed",
+            "preferred_geography": "United States",
+            "min_investment": "130000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "975000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 2,
+          "relevance_rationale": "Verified sector, stage, geography, and funding fit; an unrelated description is not itself a business incompatibility."
+        }
+      ]
+    },
+    {
+      "scenario_id": 4,
+      "direction": "investor-to-startup",
+      "requester": {
+        "investor_type": "Angel",
+        "description": "AgriTech investor interested in precision irrigation and crop analytics.",
+        "preferred_sectors": "AgriTech",
+        "preferred_stages": "Seed",
+        "preferred_geography": "Singapore",
+        "min_investment": "400000",
+        "min_investment_currency": "INR",
+        "max_investment": "6000000",
+        "max_investment_currency": "INR"
+      },
+      "candidates": [
+        {
+          "candidate_id": 31,
+          "case": "strong_overall",
+          "profile": {
+            "industry": "AgriTech",
+            "description": "AgriTech company building products for AgriTech investor interested in precision irrigation and crop analytics. customers in Singapore.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Seed",
+            "traction_details": "Early customer adoption in AgriTech.",
+            "location": "Singapore",
+            "funding_required": "3200000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 2,
+          "relevance_rationale": "Verified sector, stage, location, and funding range all align with the requester."
+        },
+        {
+          "candidate_id": 32,
+          "case": "partial_funding",
+          "profile": {
+            "industry": "AgriTech",
+            "description": "AgriTech company building products for AgriTech investor interested in precision irrigation and crop analytics. customers in Singapore.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Seed",
+            "traction_details": "Early customer adoption in AgriTech.",
+            "location": "Singapore",
+            "funding_required": "7500000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 1,
+          "relevance_rationale": "Sector, stage, and geography align; the verified maximum can fund only part of the need."
+        },
+        {
+          "candidate_id": 33,
+          "case": "sector_mismatch",
+          "profile": {
+            "industry": "Retail",
+            "description": "AgriTech company building products for AgriTech investor interested in precision irrigation and crop analytics. customers in Singapore.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Seed",
+            "traction_details": "Early customer adoption in AgriTech.",
+            "location": "Singapore",
+            "funding_required": "3200000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "The candidate's explicit sector focus conflicts with the requester's sector."
+        },
+        {
+          "candidate_id": 34,
+          "case": "stage_mismatch",
+          "profile": {
+            "industry": "AgriTech",
+            "description": "AgriTech company building products for AgriTech investor interested in precision irrigation and crop analytics. customers in Singapore.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Pre-Seed",
+            "traction_details": "Early customer adoption in AgriTech.",
+            "location": "Singapore",
+            "funding_required": "3200000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "The candidate's explicit stage focus conflicts with the requester's stage."
+        },
+        {
+          "candidate_id": 35,
+          "case": "financial_incompatibility",
+          "profile": {
+            "industry": "AgriTech",
+            "description": "AgriTech company building products for AgriTech investor interested in precision irrigation and crop analytics. customers in Singapore.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Seed",
+            "traction_details": "Early customer adoption in AgriTech.",
+            "location": "Singapore",
+            "funding_required": "200000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "Verified minimum/maximum bounds cannot support the requested amount."
+        },
+        {
+          "candidate_id": 36,
+          "case": "geographic_mismatch",
+          "profile": {
+            "industry": "AgriTech",
+            "description": "AgriTech company building products for AgriTech investor interested in precision irrigation and crop analytics. customers in Singapore.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Seed",
+            "traction_details": "Early customer adoption in AgriTech.",
+            "location": "United Kingdom",
+            "funding_required": "3200000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "The candidate explicitly restricts geography away from the requester."
+        },
+        {
+          "candidate_id": 37,
+          "case": "missing_optional_evidence",
+          "profile": {
+            "industry": "AgriTech",
+            "description": "AgriTech company building products for AgriTech investor interested in precision irrigation and crop analytics. customers in Singapore.",
+            "business_model": null,
+            "funding_stage": "Seed",
+            "traction_details": null,
+            "location": "Singapore",
+            "funding_required": "3200000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 1,
+          "relevance_rationale": "No explicit fit conflict exists, but optional profile/preferences are absent, so confidence is limited."
+        },
+        {
+          "candidate_id": 38,
+          "case": "unverified_currency",
+          "profile": {
+            "industry": "AgriTech",
+            "description": "AgriTech company building products for AgriTech investor interested in precision irrigation and crop analytics. customers in Singapore.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Seed",
+            "traction_details": "Early customer adoption in AgriTech.",
+            "location": "Singapore",
+            "funding_required": "3200000.00",
+            "funding_required_currency": null
+          },
+          "relevance": 1,
+          "relevance_rationale": "Other fit dimensions align, but currency is unverified, so financial fit cannot be confirmed."
+        },
+        {
+          "candidate_id": 39,
+          "case": "strong_semantic_weak_structured",
+          "profile": {
+            "industry": "Retail",
+            "description": "AgriTech platform for AgriTech investor interested in precision irrigation and crop analytics. customers, using modern data tools.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Seed",
+            "traction_details": "Early customer adoption in AgriTech.",
+            "location": "Singapore",
+            "funding_required": "3200000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "Description echoes the request, but the explicit sector preference conflicts; narrative similarity cannot override that conflict."
+        },
+        {
+          "candidate_id": 40,
+          "case": "strong_structured_weak_semantic",
+          "profile": {
+            "industry": "AgriTech",
+            "description": "Industrial fastener inventory and municipal pump maintenance software for heavy equipment depots.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Seed",
+            "traction_details": "Early customer adoption in AgriTech.",
+            "location": "Singapore",
+            "funding_required": "3200000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 2,
+          "relevance_rationale": "Verified sector, stage, geography, and funding fit; an unrelated description is not itself a business incompatibility."
+        }
+      ]
+    },
+    {
+      "scenario_id": 5,
+      "direction": "startup-to-investor",
+      "requester": {
+        "industry": "SaaS",
+        "description": "Cloud workflow automation for logistics operators.",
+        "business_model": "Subscription",
+        "funding_stage": "Series A",
+        "traction_details": "Recurring revenue from multi-country customers.",
+        "location": "Singapore",
+        "funding_required": "3200000",
+        "funding_required_currency": "INR"
+      },
+      "candidates": [
+        {
+          "candidate_id": 41,
+          "case": "strong_overall",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for SaaS teams at Series A, supporting Cloud workflow automation for logistics operators. in Singapore.",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Series A",
+            "preferred_geography": "Singapore",
+            "min_investment": "640000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "4800000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 2,
+          "relevance_rationale": "Verified sector, stage, location, and funding range all align with the requester."
+        },
+        {
+          "candidate_id": 42,
+          "case": "partial_funding",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for SaaS teams at Series A, supporting Cloud workflow automation for logistics operators. in Singapore.",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Series A",
+            "preferred_geography": "Singapore",
+            "min_investment": "320000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "1920000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 1,
+          "relevance_rationale": "Sector, stage, and geography align; the verified maximum can fund only part of the need."
+        },
+        {
+          "candidate_id": 43,
+          "case": "sector_mismatch",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for SaaS teams at Series A, supporting Cloud workflow automation for logistics operators. in Singapore.",
+            "preferred_sectors": "Retail",
+            "preferred_stages": "Series A",
+            "preferred_geography": "Singapore",
+            "min_investment": "640000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "4800000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "The candidate's explicit sector focus conflicts with the requester's sector."
+        },
+        {
+          "candidate_id": 44,
+          "case": "stage_mismatch",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for SaaS teams at Series A, supporting Cloud workflow automation for logistics operators. in Singapore.",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Pre-Seed",
+            "preferred_geography": "Singapore",
+            "min_investment": "640000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "4800000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "The candidate's explicit stage focus conflicts with the requester's stage."
+        },
+        {
+          "candidate_id": 45,
+          "case": "financial_incompatibility",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for SaaS teams at Series A, supporting Cloud workflow automation for logistics operators. in Singapore.",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Series A",
+            "preferred_geography": "Singapore",
+            "min_investment": "4800000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "6400000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "Verified minimum/maximum bounds cannot support the requested amount."
+        },
+        {
+          "candidate_id": 46,
+          "case": "geographic_mismatch",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for SaaS teams at Series A, supporting Cloud workflow automation for logistics operators. in Singapore.",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Series A",
+            "preferred_geography": "United Kingdom",
+            "min_investment": "640000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "4800000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "The candidate explicitly restricts geography away from the requester."
+        },
+        {
+          "candidate_id": 47,
+          "case": "missing_optional_evidence",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for SaaS teams at Series A, supporting Cloud workflow automation for logistics operators. in Singapore.",
+            "preferred_sectors": null,
+            "preferred_stages": null,
+            "preferred_geography": null,
+            "min_investment": "640000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "4800000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 1,
+          "relevance_rationale": "No explicit fit conflict exists, but optional profile/preferences are absent, so confidence is limited."
+        },
+        {
+          "candidate_id": 48,
+          "case": "unverified_currency",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for SaaS teams at Series A, supporting Cloud workflow automation for logistics operators. in Singapore.",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Series A",
+            "preferred_geography": "Singapore",
+            "min_investment": "640000.00",
+            "min_investment_currency": null,
+            "max_investment": "4800000.00",
+            "max_investment_currency": null
+          },
+          "relevance": 1,
+          "relevance_rationale": "Other fit dimensions align, but currency is unverified, so financial fit cannot be confirmed."
+        },
+        {
+          "candidate_id": 49,
+          "case": "strong_semantic_weak_structured",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Backing SaaS founders building Cloud workflow automation for logistics operators. at the Series A stage in Singapore.",
+            "preferred_sectors": "Retail",
+            "preferred_stages": "Series A",
+            "preferred_geography": "Singapore",
+            "min_investment": "640000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "4800000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "Description echoes the request, but the explicit sector preference conflicts; narrative similarity cannot override that conflict."
+        },
+        {
+          "candidate_id": 50,
+          "case": "strong_structured_weak_semantic",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Asset financing for municipal water pumps, industrial valves, and bulk materials equipment leasing.",
+            "preferred_sectors": "SaaS",
+            "preferred_stages": "Series A",
+            "preferred_geography": "Singapore",
+            "min_investment": "640000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "4800000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 2,
+          "relevance_rationale": "Verified sector, stage, geography, and funding fit; an unrelated description is not itself a business incompatibility."
+        }
+      ]
+    },
+    {
+      "scenario_id": 6,
+      "direction": "investor-to-startup",
+      "requester": {
+        "investor_type": "VC",
+        "description": "FinTech fund backing credit infrastructure and business payments.",
+        "preferred_sectors": "FinTech",
+        "preferred_stages": "Series B",
+        "preferred_geography": "Canada",
+        "min_investment": "5000000",
+        "min_investment_currency": "INR",
+        "max_investment": "15000000",
+        "max_investment_currency": "INR"
+      },
+      "candidates": [
+        {
+          "candidate_id": 51,
+          "case": "strong_overall",
+          "profile": {
+            "industry": "FinTech",
+            "description": "FinTech company building products for FinTech fund backing credit infrastructure and business payments. customers in Canada.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Series B",
+            "traction_details": "Early customer adoption in FinTech.",
+            "location": "Canada",
+            "funding_required": "10000000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 2,
+          "relevance_rationale": "Verified sector, stage, location, and funding range all align with the requester."
+        },
+        {
+          "candidate_id": 52,
+          "case": "partial_funding",
+          "profile": {
+            "industry": "FinTech",
+            "description": "FinTech company building products for FinTech fund backing credit infrastructure and business payments. customers in Canada.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Series B",
+            "traction_details": "Early customer adoption in FinTech.",
+            "location": "Canada",
+            "funding_required": "18750000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 1,
+          "relevance_rationale": "Sector, stage, and geography align; the verified maximum can fund only part of the need."
+        },
+        {
+          "candidate_id": 53,
+          "case": "sector_mismatch",
+          "profile": {
+            "industry": "Retail",
+            "description": "FinTech company building products for FinTech fund backing credit infrastructure and business payments. customers in Canada.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Series B",
+            "traction_details": "Early customer adoption in FinTech.",
+            "location": "Canada",
+            "funding_required": "10000000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "The candidate's explicit sector focus conflicts with the requester's sector."
+        },
+        {
+          "candidate_id": 54,
+          "case": "stage_mismatch",
+          "profile": {
+            "industry": "FinTech",
+            "description": "FinTech company building products for FinTech fund backing credit infrastructure and business payments. customers in Canada.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Pre-Seed",
+            "traction_details": "Early customer adoption in FinTech.",
+            "location": "Canada",
+            "funding_required": "10000000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "The candidate's explicit stage focus conflicts with the requester's stage."
+        },
+        {
+          "candidate_id": 55,
+          "case": "financial_incompatibility",
+          "profile": {
+            "industry": "FinTech",
+            "description": "FinTech company building products for FinTech fund backing credit infrastructure and business payments. customers in Canada.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Series B",
+            "traction_details": "Early customer adoption in FinTech.",
+            "location": "Canada",
+            "funding_required": "2500000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "Verified minimum/maximum bounds cannot support the requested amount."
+        },
+        {
+          "candidate_id": 56,
+          "case": "geographic_mismatch",
+          "profile": {
+            "industry": "FinTech",
+            "description": "FinTech company building products for FinTech fund backing credit infrastructure and business payments. customers in Canada.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Series B",
+            "traction_details": "Early customer adoption in FinTech.",
+            "location": "United Kingdom",
+            "funding_required": "10000000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "The candidate explicitly restricts geography away from the requester."
+        },
+        {
+          "candidate_id": 57,
+          "case": "missing_optional_evidence",
+          "profile": {
+            "industry": "FinTech",
+            "description": "FinTech company building products for FinTech fund backing credit infrastructure and business payments. customers in Canada.",
+            "business_model": null,
+            "funding_stage": "Series B",
+            "traction_details": null,
+            "location": "Canada",
+            "funding_required": "10000000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 1,
+          "relevance_rationale": "No explicit fit conflict exists, but optional profile/preferences are absent, so confidence is limited."
+        },
+        {
+          "candidate_id": 58,
+          "case": "unverified_currency",
+          "profile": {
+            "industry": "FinTech",
+            "description": "FinTech company building products for FinTech fund backing credit infrastructure and business payments. customers in Canada.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Series B",
+            "traction_details": "Early customer adoption in FinTech.",
+            "location": "Canada",
+            "funding_required": "10000000.00",
+            "funding_required_currency": null
+          },
+          "relevance": 1,
+          "relevance_rationale": "Other fit dimensions align, but currency is unverified, so financial fit cannot be confirmed."
+        },
+        {
+          "candidate_id": 59,
+          "case": "strong_semantic_weak_structured",
+          "profile": {
+            "industry": "Retail",
+            "description": "FinTech platform for FinTech fund backing credit infrastructure and business payments. customers, using modern data tools.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Series B",
+            "traction_details": "Early customer adoption in FinTech.",
+            "location": "Canada",
+            "funding_required": "10000000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "Description echoes the request, but the explicit sector preference conflicts; narrative similarity cannot override that conflict."
+        },
+        {
+          "candidate_id": 60,
+          "case": "strong_structured_weak_semantic",
+          "profile": {
+            "industry": "FinTech",
+            "description": "Industrial fastener inventory and municipal pump maintenance software for heavy equipment depots.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Series B",
+            "traction_details": "Early customer adoption in FinTech.",
+            "location": "Canada",
+            "funding_required": "10000000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 2,
+          "relevance_rationale": "Verified sector, stage, geography, and funding fit; an unrelated description is not itself a business incompatibility."
+        }
+      ]
+    },
+    {
+      "scenario_id": 7,
+      "direction": "startup-to-investor",
+      "requester": {
+        "industry": "HealthTech",
+        "description": "Remote monitoring for chronic care clinics.",
+        "business_model": "Clinic subscription",
+        "funding_stage": "Seed",
+        "traction_details": "Clinical pilots across several care networks.",
+        "location": "India",
+        "funding_required": "2400000",
+        "funding_required_currency": "INR"
+      },
+      "candidates": [
+        {
+          "candidate_id": 61,
+          "case": "strong_overall",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for HealthTech teams at Seed, supporting Remote monitoring for chronic care clinics. in India.",
+            "preferred_sectors": "HealthTech",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "480000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "3600000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 2,
+          "relevance_rationale": "Verified sector, stage, location, and funding range all align with the requester."
+        },
+        {
+          "candidate_id": 62,
+          "case": "partial_funding",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for HealthTech teams at Seed, supporting Remote monitoring for chronic care clinics. in India.",
+            "preferred_sectors": "HealthTech",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "240000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "1440000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 1,
+          "relevance_rationale": "Sector, stage, and geography align; the verified maximum can fund only part of the need."
+        },
+        {
+          "candidate_id": 63,
+          "case": "sector_mismatch",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for HealthTech teams at Seed, supporting Remote monitoring for chronic care clinics. in India.",
+            "preferred_sectors": "Retail",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "480000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "3600000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "The candidate's explicit sector focus conflicts with the requester's sector."
+        },
+        {
+          "candidate_id": 64,
+          "case": "stage_mismatch",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for HealthTech teams at Seed, supporting Remote monitoring for chronic care clinics. in India.",
+            "preferred_sectors": "HealthTech",
+            "preferred_stages": "Pre-Seed",
+            "preferred_geography": "India",
+            "min_investment": "480000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "3600000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "The candidate's explicit stage focus conflicts with the requester's stage."
+        },
+        {
+          "candidate_id": 65,
+          "case": "financial_incompatibility",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for HealthTech teams at Seed, supporting Remote monitoring for chronic care clinics. in India.",
+            "preferred_sectors": "HealthTech",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "3600000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "4800000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "Verified minimum/maximum bounds cannot support the requested amount."
+        },
+        {
+          "candidate_id": 66,
+          "case": "geographic_mismatch",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for HealthTech teams at Seed, supporting Remote monitoring for chronic care clinics. in India.",
+            "preferred_sectors": "HealthTech",
+            "preferred_stages": "Seed",
+            "preferred_geography": "United Kingdom",
+            "min_investment": "480000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "3600000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "The candidate explicitly restricts geography away from the requester."
+        },
+        {
+          "candidate_id": 67,
+          "case": "missing_optional_evidence",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for HealthTech teams at Seed, supporting Remote monitoring for chronic care clinics. in India.",
+            "preferred_sectors": null,
+            "preferred_stages": null,
+            "preferred_geography": null,
+            "min_investment": "480000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "3600000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 1,
+          "relevance_rationale": "No explicit fit conflict exists, but optional profile/preferences are absent, so confidence is limited."
+        },
+        {
+          "candidate_id": 68,
+          "case": "unverified_currency",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for HealthTech teams at Seed, supporting Remote monitoring for chronic care clinics. in India.",
+            "preferred_sectors": "HealthTech",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "480000.00",
+            "min_investment_currency": null,
+            "max_investment": "3600000.00",
+            "max_investment_currency": null
+          },
+          "relevance": 1,
+          "relevance_rationale": "Other fit dimensions align, but currency is unverified, so financial fit cannot be confirmed."
+        },
+        {
+          "candidate_id": 69,
+          "case": "strong_semantic_weak_structured",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Backing HealthTech founders building Remote monitoring for chronic care clinics. at the Seed stage in India.",
+            "preferred_sectors": "Retail",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "480000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "3600000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "Description echoes the request, but the explicit sector preference conflicts; narrative similarity cannot override that conflict."
+        },
+        {
+          "candidate_id": 70,
+          "case": "strong_structured_weak_semantic",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Asset financing for municipal water pumps, industrial valves, and bulk materials equipment leasing.",
+            "preferred_sectors": "HealthTech",
+            "preferred_stages": "Seed",
+            "preferred_geography": "India",
+            "min_investment": "480000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "3600000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 2,
+          "relevance_rationale": "Verified sector, stage, geography, and funding fit; an unrelated description is not itself a business incompatibility."
+        }
+      ]
+    },
+    {
+      "scenario_id": 8,
+      "direction": "investor-to-startup",
+      "requester": {
+        "investor_type": "Corporate VC",
+        "description": "EdTech investor focused on personalized tutoring and classroom tools.",
+        "preferred_sectors": "EdTech",
+        "preferred_stages": "Pre-Seed",
+        "preferred_geography": "United States",
+        "min_investment": "200000",
+        "min_investment_currency": "INR",
+        "max_investment": "1200000",
+        "max_investment_currency": "INR"
+      },
+      "candidates": [
+        {
+          "candidate_id": 71,
+          "case": "strong_overall",
+          "profile": {
+            "industry": "EdTech",
+            "description": "EdTech company building products for EdTech investor focused on personalized tutoring and classroom tools. customers in United States.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Pre-Seed",
+            "traction_details": "Early customer adoption in EdTech.",
+            "location": "United States",
+            "funding_required": "700000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 2,
+          "relevance_rationale": "Verified sector, stage, location, and funding range all align with the requester."
+        },
+        {
+          "candidate_id": 72,
+          "case": "partial_funding",
+          "profile": {
+            "industry": "EdTech",
+            "description": "EdTech company building products for EdTech investor focused on personalized tutoring and classroom tools. customers in United States.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Pre-Seed",
+            "traction_details": "Early customer adoption in EdTech.",
+            "location": "United States",
+            "funding_required": "1500000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 1,
+          "relevance_rationale": "Sector, stage, and geography align; the verified maximum can fund only part of the need."
+        },
+        {
+          "candidate_id": 73,
+          "case": "sector_mismatch",
+          "profile": {
+            "industry": "Retail",
+            "description": "EdTech company building products for EdTech investor focused on personalized tutoring and classroom tools. customers in United States.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Pre-Seed",
+            "traction_details": "Early customer adoption in EdTech.",
+            "location": "United States",
+            "funding_required": "700000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "The candidate's explicit sector focus conflicts with the requester's sector."
+        },
+        {
+          "candidate_id": 74,
+          "case": "stage_mismatch",
+          "profile": {
+            "industry": "EdTech",
+            "description": "EdTech company building products for EdTech investor focused on personalized tutoring and classroom tools. customers in United States.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Seed",
+            "traction_details": "Early customer adoption in EdTech.",
+            "location": "United States",
+            "funding_required": "700000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "The candidate's explicit stage focus conflicts with the requester's stage."
+        },
+        {
+          "candidate_id": 75,
+          "case": "financial_incompatibility",
+          "profile": {
+            "industry": "EdTech",
+            "description": "EdTech company building products for EdTech investor focused on personalized tutoring and classroom tools. customers in United States.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Pre-Seed",
+            "traction_details": "Early customer adoption in EdTech.",
+            "location": "United States",
+            "funding_required": "100000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "Verified minimum/maximum bounds cannot support the requested amount."
+        },
+        {
+          "candidate_id": 76,
+          "case": "geographic_mismatch",
+          "profile": {
+            "industry": "EdTech",
+            "description": "EdTech company building products for EdTech investor focused on personalized tutoring and classroom tools. customers in United States.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Pre-Seed",
+            "traction_details": "Early customer adoption in EdTech.",
+            "location": "United Kingdom",
+            "funding_required": "700000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "The candidate explicitly restricts geography away from the requester."
+        },
+        {
+          "candidate_id": 77,
+          "case": "missing_optional_evidence",
+          "profile": {
+            "industry": "EdTech",
+            "description": "EdTech company building products for EdTech investor focused on personalized tutoring and classroom tools. customers in United States.",
+            "business_model": null,
+            "funding_stage": "Pre-Seed",
+            "traction_details": null,
+            "location": "United States",
+            "funding_required": "700000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 1,
+          "relevance_rationale": "No explicit fit conflict exists, but optional profile/preferences are absent, so confidence is limited."
+        },
+        {
+          "candidate_id": 78,
+          "case": "unverified_currency",
+          "profile": {
+            "industry": "EdTech",
+            "description": "EdTech company building products for EdTech investor focused on personalized tutoring and classroom tools. customers in United States.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Pre-Seed",
+            "traction_details": "Early customer adoption in EdTech.",
+            "location": "United States",
+            "funding_required": "700000.00",
+            "funding_required_currency": null
+          },
+          "relevance": 1,
+          "relevance_rationale": "Other fit dimensions align, but currency is unverified, so financial fit cannot be confirmed."
+        },
+        {
+          "candidate_id": 79,
+          "case": "strong_semantic_weak_structured",
+          "profile": {
+            "industry": "Retail",
+            "description": "EdTech platform for EdTech investor focused on personalized tutoring and classroom tools. customers, using modern data tools.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Pre-Seed",
+            "traction_details": "Early customer adoption in EdTech.",
+            "location": "United States",
+            "funding_required": "700000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "Description echoes the request, but the explicit sector preference conflicts; narrative similarity cannot override that conflict."
+        },
+        {
+          "candidate_id": 80,
+          "case": "strong_structured_weak_semantic",
+          "profile": {
+            "industry": "EdTech",
+            "description": "Industrial fastener inventory and municipal pump maintenance software for heavy equipment depots.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Pre-Seed",
+            "traction_details": "Early customer adoption in EdTech.",
+            "location": "United States",
+            "funding_required": "700000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 2,
+          "relevance_rationale": "Verified sector, stage, geography, and funding fit; an unrelated description is not itself a business incompatibility."
+        }
+      ]
+    },
+    {
+      "scenario_id": 9,
+      "direction": "startup-to-investor",
+      "requester": {
+        "industry": "AgriTech",
+        "description": "Crop health intelligence using satellite and field sensor data.",
+        "business_model": "Farm analytics subscription",
+        "funding_stage": "Series A",
+        "traction_details": "Commercial pilots with large growers.",
+        "location": "Singapore",
+        "funding_required": "7800000",
+        "funding_required_currency": "INR"
+      },
+      "candidates": [
+        {
+          "candidate_id": 81,
+          "case": "strong_overall",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for AgriTech teams at Series A, supporting Crop health intelligence using satellite and field sensor data. in Singapore.",
+            "preferred_sectors": "AgriTech",
+            "preferred_stages": "Series A",
+            "preferred_geography": "Singapore",
+            "min_investment": "1560000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "11700000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 2,
+          "relevance_rationale": "Verified sector, stage, location, and funding range all align with the requester."
+        },
+        {
+          "candidate_id": 82,
+          "case": "partial_funding",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for AgriTech teams at Series A, supporting Crop health intelligence using satellite and field sensor data. in Singapore.",
+            "preferred_sectors": "AgriTech",
+            "preferred_stages": "Series A",
+            "preferred_geography": "Singapore",
+            "min_investment": "780000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "4680000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 1,
+          "relevance_rationale": "Sector, stage, and geography align; the verified maximum can fund only part of the need."
+        },
+        {
+          "candidate_id": 83,
+          "case": "sector_mismatch",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for AgriTech teams at Series A, supporting Crop health intelligence using satellite and field sensor data. in Singapore.",
+            "preferred_sectors": "Retail",
+            "preferred_stages": "Series A",
+            "preferred_geography": "Singapore",
+            "min_investment": "1560000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "11700000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "The candidate's explicit sector focus conflicts with the requester's sector."
+        },
+        {
+          "candidate_id": 84,
+          "case": "stage_mismatch",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for AgriTech teams at Series A, supporting Crop health intelligence using satellite and field sensor data. in Singapore.",
+            "preferred_sectors": "AgriTech",
+            "preferred_stages": "Pre-Seed",
+            "preferred_geography": "Singapore",
+            "min_investment": "1560000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "11700000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "The candidate's explicit stage focus conflicts with the requester's stage."
+        },
+        {
+          "candidate_id": 85,
+          "case": "financial_incompatibility",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for AgriTech teams at Series A, supporting Crop health intelligence using satellite and field sensor data. in Singapore.",
+            "preferred_sectors": "AgriTech",
+            "preferred_stages": "Series A",
+            "preferred_geography": "Singapore",
+            "min_investment": "11700000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "15600000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "Verified minimum/maximum bounds cannot support the requested amount."
+        },
+        {
+          "candidate_id": 86,
+          "case": "geographic_mismatch",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for AgriTech teams at Series A, supporting Crop health intelligence using satellite and field sensor data. in Singapore.",
+            "preferred_sectors": "AgriTech",
+            "preferred_stages": "Series A",
+            "preferred_geography": "United Kingdom",
+            "min_investment": "1560000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "11700000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "The candidate explicitly restricts geography away from the requester."
+        },
+        {
+          "candidate_id": 87,
+          "case": "missing_optional_evidence",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for AgriTech teams at Series A, supporting Crop health intelligence using satellite and field sensor data. in Singapore.",
+            "preferred_sectors": null,
+            "preferred_stages": null,
+            "preferred_geography": null,
+            "min_investment": "1560000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "11700000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 1,
+          "relevance_rationale": "No explicit fit conflict exists, but optional profile/preferences are absent, so confidence is limited."
+        },
+        {
+          "candidate_id": 88,
+          "case": "unverified_currency",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Investor for AgriTech teams at Series A, supporting Crop health intelligence using satellite and field sensor data. in Singapore.",
+            "preferred_sectors": "AgriTech",
+            "preferred_stages": "Series A",
+            "preferred_geography": "Singapore",
+            "min_investment": "1560000.00",
+            "min_investment_currency": null,
+            "max_investment": "11700000.00",
+            "max_investment_currency": null
+          },
+          "relevance": 1,
+          "relevance_rationale": "Other fit dimensions align, but currency is unverified, so financial fit cannot be confirmed."
+        },
+        {
+          "candidate_id": 89,
+          "case": "strong_semantic_weak_structured",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Backing AgriTech founders building Crop health intelligence using satellite and field sensor data. at the Series A stage in Singapore.",
+            "preferred_sectors": "Retail",
+            "preferred_stages": "Series A",
+            "preferred_geography": "Singapore",
+            "min_investment": "1560000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "11700000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "Description echoes the request, but the explicit sector preference conflicts; narrative similarity cannot override that conflict."
+        },
+        {
+          "candidate_id": 90,
+          "case": "strong_structured_weak_semantic",
+          "profile": {
+            "investor_type": "VC",
+            "description": "Asset financing for municipal water pumps, industrial valves, and bulk materials equipment leasing.",
+            "preferred_sectors": "AgriTech",
+            "preferred_stages": "Series A",
+            "preferred_geography": "Singapore",
+            "min_investment": "1560000.00",
+            "min_investment_currency": "INR",
+            "max_investment": "11700000.00",
+            "max_investment_currency": "INR"
+          },
+          "relevance": 2,
+          "relevance_rationale": "Verified sector, stage, geography, and funding fit; an unrelated description is not itself a business incompatibility."
+        }
+      ]
+    },
+    {
+      "scenario_id": 10,
+      "direction": "investor-to-startup",
+      "requester": {
+        "investor_type": "VC",
+        "description": "SaaS fund investing in developer productivity and workflow platforms.",
+        "preferred_sectors": "SaaS",
+        "preferred_stages": "Seed",
+        "preferred_geography": "Canada",
+        "min_investment": "500000",
+        "min_investment_currency": "INR",
+        "max_investment": "4000000",
+        "max_investment_currency": "INR"
+      },
+      "candidates": [
+        {
+          "candidate_id": 91,
+          "case": "strong_overall",
+          "profile": {
+            "industry": "SaaS",
+            "description": "SaaS company building products for SaaS fund investing in developer productivity and workflow platforms. customers in Canada.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Seed",
+            "traction_details": "Early customer adoption in SaaS.",
+            "location": "Canada",
+            "funding_required": "2250000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 2,
+          "relevance_rationale": "Verified sector, stage, location, and funding range all align with the requester."
+        },
+        {
+          "candidate_id": 92,
+          "case": "partial_funding",
+          "profile": {
+            "industry": "SaaS",
+            "description": "SaaS company building products for SaaS fund investing in developer productivity and workflow platforms. customers in Canada.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Seed",
+            "traction_details": "Early customer adoption in SaaS.",
+            "location": "Canada",
+            "funding_required": "5000000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 1,
+          "relevance_rationale": "Sector, stage, and geography align; the verified maximum can fund only part of the need."
+        },
+        {
+          "candidate_id": 93,
+          "case": "sector_mismatch",
+          "profile": {
+            "industry": "Retail",
+            "description": "SaaS company building products for SaaS fund investing in developer productivity and workflow platforms. customers in Canada.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Seed",
+            "traction_details": "Early customer adoption in SaaS.",
+            "location": "Canada",
+            "funding_required": "2250000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "The candidate's explicit sector focus conflicts with the requester's sector."
+        },
+        {
+          "candidate_id": 94,
+          "case": "stage_mismatch",
+          "profile": {
+            "industry": "SaaS",
+            "description": "SaaS company building products for SaaS fund investing in developer productivity and workflow platforms. customers in Canada.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Pre-Seed",
+            "traction_details": "Early customer adoption in SaaS.",
+            "location": "Canada",
+            "funding_required": "2250000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "The candidate's explicit stage focus conflicts with the requester's stage."
+        },
+        {
+          "candidate_id": 95,
+          "case": "financial_incompatibility",
+          "profile": {
+            "industry": "SaaS",
+            "description": "SaaS company building products for SaaS fund investing in developer productivity and workflow platforms. customers in Canada.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Seed",
+            "traction_details": "Early customer adoption in SaaS.",
+            "location": "Canada",
+            "funding_required": "250000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "Verified minimum/maximum bounds cannot support the requested amount."
+        },
+        {
+          "candidate_id": 96,
+          "case": "geographic_mismatch",
+          "profile": {
+            "industry": "SaaS",
+            "description": "SaaS company building products for SaaS fund investing in developer productivity and workflow platforms. customers in Canada.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Seed",
+            "traction_details": "Early customer adoption in SaaS.",
+            "location": "United Kingdom",
+            "funding_required": "2250000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "The candidate explicitly restricts geography away from the requester."
+        },
+        {
+          "candidate_id": 97,
+          "case": "missing_optional_evidence",
+          "profile": {
+            "industry": "SaaS",
+            "description": "SaaS company building products for SaaS fund investing in developer productivity and workflow platforms. customers in Canada.",
+            "business_model": null,
+            "funding_stage": "Seed",
+            "traction_details": null,
+            "location": "Canada",
+            "funding_required": "2250000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 1,
+          "relevance_rationale": "No explicit fit conflict exists, but optional profile/preferences are absent, so confidence is limited."
+        },
+        {
+          "candidate_id": 98,
+          "case": "unverified_currency",
+          "profile": {
+            "industry": "SaaS",
+            "description": "SaaS company building products for SaaS fund investing in developer productivity and workflow platforms. customers in Canada.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Seed",
+            "traction_details": "Early customer adoption in SaaS.",
+            "location": "Canada",
+            "funding_required": "2250000.00",
+            "funding_required_currency": null
+          },
+          "relevance": 1,
+          "relevance_rationale": "Other fit dimensions align, but currency is unverified, so financial fit cannot be confirmed."
+        },
+        {
+          "candidate_id": 99,
+          "case": "strong_semantic_weak_structured",
+          "profile": {
+            "industry": "Retail",
+            "description": "SaaS platform for SaaS fund investing in developer productivity and workflow platforms. customers, using modern data tools.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Seed",
+            "traction_details": "Early customer adoption in SaaS.",
+            "location": "Canada",
+            "funding_required": "2250000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 0,
+          "relevance_rationale": "Description echoes the request, but the explicit sector preference conflicts; narrative similarity cannot override that conflict."
+        },
+        {
+          "candidate_id": 100,
+          "case": "strong_structured_weak_semantic",
+          "profile": {
+            "industry": "SaaS",
+            "description": "Industrial fastener inventory and municipal pump maintenance software for heavy equipment depots.",
+            "business_model": "B2B subscription",
+            "funding_stage": "Seed",
+            "traction_details": "Early customer adoption in SaaS.",
+            "location": "Canada",
+            "funding_required": "2250000.00",
+            "funding_required_currency": "INR"
+          },
+          "relevance": 2,
+          "relevance_rationale": "Verified sector, stage, geography, and funding fit; an unrelated description is not itself a business incompatibility."
+        }
+      ]
+    }
+  ]
+}

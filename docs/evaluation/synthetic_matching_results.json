@@ -1,0 +1,452 @@
+{
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "dataset": "docs/evaluation/synthetic_matching_dataset.json",
+  "scenario_count": 10,
+  "candidate_count_per_scenario": 10,
+  "label_method": "Binary relevance assigned before ranking.",
+  "limitations": "Synthetic dataset is not real-world ground truth and is too small for statistical accuracy claims.",
+  "per_scenario": [
+    {
+      "scenario_id": 1,
+      "pattern": "strong-overall",
+      "direction": "startup-to-investor",
+      "structured": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 0.5,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 0.9197207891481876,
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.9197207891481876,
+        "mrr": 1.0
+      },
+      "semantic": {
+        "precision_at_1": 0.0,
+        "recall_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 0.5,
+        "ndcg_at_3": 0.5,
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "ndcg_at_5": 0.5,
+        "mrr": 0.3333333333333333
+      },
+      "hybrid": {
+        "precision_at_1": 0.0,
+        "recall_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "precision_at_3": 0.6666666666666666,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 0.6934264036172708,
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.6934264036172708,
+        "mrr": 0.5
+      }
+    },
+    {
+      "scenario_id": 2,
+      "pattern": "sector-mismatch",
+      "direction": "investor-to-startup",
+      "structured": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 0.5,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 0.5,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.8772153153380493,
+        "mrr": 1.0
+      },
+      "semantic": {
+        "precision_at_1": 0.0,
+        "recall_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 0.5,
+        "ndcg_at_3": 0.6309297535714575,
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "ndcg_at_5": 0.6309297535714575,
+        "mrr": 0.5
+      },
+      "hybrid": {
+        "precision_at_1": 0.0,
+        "recall_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 0.5,
+        "ndcg_at_3": 0.6309297535714575,
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.6509209298071326,
+        "mrr": 0.5
+      }
+    },
+    {
+      "scenario_id": 3,
+      "pattern": "stage-mismatch",
+      "direction": "startup-to-investor",
+      "structured": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 0.5,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 0.9197207891481876,
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.9197207891481876,
+        "mrr": 1.0
+      },
+      "semantic": {
+        "precision_at_1": 0.0,
+        "recall_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 0.5,
+        "ndcg_at_3": 0.5,
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "ndcg_at_5": 0.5,
+        "mrr": 0.3333333333333333
+      },
+      "hybrid": {
+        "precision_at_1": 0.0,
+        "recall_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "precision_at_3": 0.6666666666666666,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 0.6934264036172708,
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.6934264036172708,
+        "mrr": 0.5
+      }
+    },
+    {
+      "scenario_id": 4,
+      "pattern": "financial-incompatible",
+      "direction": "investor-to-startup",
+      "structured": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 0.5,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 0.5,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.8772153153380493,
+        "mrr": 1.0
+      },
+      "semantic": {
+        "precision_at_1": 0.0,
+        "recall_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 0.5,
+        "ndcg_at_3": 0.6309297535714575,
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "ndcg_at_5": 0.6309297535714575,
+        "mrr": 0.5
+      },
+      "hybrid": {
+        "precision_at_1": 0.0,
+        "recall_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 0.5,
+        "ndcg_at_3": 0.6309297535714575,
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.6509209298071326,
+        "mrr": 0.5
+      }
+    },
+    {
+      "scenario_id": 5,
+      "pattern": "partial-investment",
+      "direction": "startup-to-investor",
+      "structured": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 0.3333333333333333,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "recall_at_3": 0.6666666666666666,
+        "ndcg_at_3": 0.9197207891481876,
+        "precision_at_5": 0.6,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.8854598815714874,
+        "mrr": 1.0
+      },
+      "semantic": {
+        "precision_at_1": 0.0,
+        "recall_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 0.3333333333333333,
+        "ndcg_at_3": 0.5,
+        "precision_at_5": 0.4,
+        "recall_at_5": 0.6666666666666666,
+        "ndcg_at_5": 0.5437713091520254,
+        "mrr": 0.3333333333333333
+      },
+      "hybrid": {
+        "precision_at_1": 0.0,
+        "recall_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "precision_at_3": 0.6666666666666666,
+        "recall_at_3": 0.6666666666666666,
+        "ndcg_at_3": 0.6934264036172708,
+        "precision_at_5": 0.6,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.7122630665145961,
+        "mrr": 0.5
+      }
+    },
+    {
+      "scenario_id": 6,
+      "pattern": "geographic-mismatch",
+      "direction": "investor-to-startup",
+      "structured": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 0.5,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 0.5,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.8772153153380493,
+        "mrr": 1.0
+      },
+      "semantic": {
+        "precision_at_1": 0.0,
+        "recall_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 0.5,
+        "ndcg_at_3": 0.6309297535714575,
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "ndcg_at_5": 0.6309297535714575,
+        "mrr": 0.5
+      },
+      "hybrid": {
+        "precision_at_1": 0.0,
+        "recall_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 0.5,
+        "ndcg_at_3": 0.6309297535714575,
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.6509209298071326,
+        "mrr": 0.5
+      }
+    },
+    {
+      "scenario_id": 7,
+      "pattern": "missing-optional-preferences",
+      "direction": "startup-to-investor",
+      "structured": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 0.5,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 0.9197207891481876,
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.9197207891481876,
+        "mrr": 1.0
+      },
+      "semantic": {
+        "precision_at_1": 0.0,
+        "recall_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 0.5,
+        "ndcg_at_3": 0.5,
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "ndcg_at_5": 0.5,
+        "mrr": 0.3333333333333333
+      },
+      "hybrid": {
+        "precision_at_1": 0.0,
+        "recall_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "precision_at_3": 0.6666666666666666,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 0.6934264036172708,
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.6934264036172708,
+        "mrr": 0.5
+      }
+    },
+    {
+      "scenario_id": 8,
+      "pattern": "unverified-currency",
+      "direction": "investor-to-startup",
+      "structured": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 0.5,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 0.5,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.8772153153380493,
+        "mrr": 1.0
+      },
+      "semantic": {
+        "precision_at_1": 0.0,
+        "recall_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 0.5,
+        "ndcg_at_3": 0.6309297535714575,
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "ndcg_at_5": 0.6309297535714575,
+        "mrr": 0.5
+      },
+      "hybrid": {
+        "precision_at_1": 0.0,
+        "recall_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 0.5,
+        "ndcg_at_3": 0.6309297535714575,
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.6509209298071326,
+        "mrr": 0.5
+      }
+    },
+    {
+      "scenario_id": 9,
+      "pattern": "strong-semantic-weak-structured",
+      "direction": "startup-to-investor",
+      "structured": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 0.5,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 0.9197207891481876,
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.9197207891481876,
+        "mrr": 1.0
+      },
+      "semantic": {
+        "precision_at_1": 0.0,
+        "recall_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 0.5,
+        "ndcg_at_3": 0.5,
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "ndcg_at_5": 0.5,
+        "mrr": 0.3333333333333333
+      },
+      "hybrid": {
+        "precision_at_1": 0.0,
+        "recall_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "precision_at_3": 0.6666666666666666,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 0.6934264036172708,
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.6934264036172708,
+        "mrr": 0.5
+      }
+    },
+    {
+      "scenario_id": 10,
+      "pattern": "strong-structured-weak-semantic",
+      "direction": "investor-to-startup",
+      "structured": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 0.5,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 0.5,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.8772153153380493,
+        "mrr": 1.0
+      },
+      "semantic": {
+        "precision_at_1": 0.0,
+        "recall_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 0.5,
+        "ndcg_at_3": 0.6309297535714575,
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "ndcg_at_5": 0.6309297535714575,
+        "mrr": 0.5
+      },
+      "hybrid": {
+        "precision_at_1": 0.0,
+        "recall_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 0.5,
+        "ndcg_at_3": 0.6309297535714575,
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.6509209298071326,
+        "mrr": 0.5
+      }
+    }
+  ],
+  "aggregate": {
+    "structured": {
+      "precision_at_1": 1.0,
+      "precision_at_3": 0.5,
+      "precision_at_5": 0.42000000000000004,
+      "recall_at_3": 0.7166666666666667,
+      "recall_at_5": 1.0,
+      "ndcg_at_3": 0.9598603945740937,
+      "ndcg_at_5": 0.8950419614854483,
+      "mrr": 1.0
+    },
+    "semantic": {
+      "precision_at_1": 0.0,
+      "precision_at_3": 0.3333333333333333,
+      "precision_at_5": 0.22000000000000003,
+      "recall_at_3": 0.4833333333333333,
+      "recall_at_5": 0.5166666666666667,
+      "ndcg_at_3": 0.5654648767857288,
+      "ndcg_at_5": 0.5698420077009313,
+      "mrr": 0.4166666666666667
+    },
+    "hybrid": {
+      "precision_at_1": 0.0,
+      "precision_at_3": 0.5,
+      "precision_at_5": 0.42000000000000004,
+      "recall_at_3": 0.7166666666666667,
+      "recall_at_5": 1.0,
+      "ndcg_at_3": 0.6621780785943642,
+      "ndcg_at_5": 0.6740573330019342,
+      "mrr": 0.5
+    }
+  }
+}

@@ -1,0 +1,65 @@
+# Environment files and local secrets
+**/.env
+**/.env.*
+!**/.env.example
+
+# Python virtual environments, caches, bytecode, and test output
+**/.venv/
+**/venv/
+**/env/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Node dependencies and generated frontend output
+**/node_modules/
+/frontend/dist/
+/dist/
+.vite/
+
+# Local vector stores and downloaded model caches
+/backend/chroma/
+.cache/
+.huggingface/
+.torch/
+**/huggingface_cache/
+
+# Database backups, dumps, and local database files
+/database_backups/
+*.backup
+*.bak
+*.dump
+*.pgdump
+*.sql.gz
+*.sqlite
+*.sqlite3
+*.db
+/sql dump
+
+# Logs and temporary/test artifacts
+*.log
+*.tmp
+*.temp
+*.swp
+logs/
+tmp/
+temp/
+test-results/
+playwright-report/
+
+# Personal IDE and operating-system files
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local-account password reset utilities use environment-specific account IDs.
+/backend/reset_*_password.py
+/backend/reset_*_passwords.py
