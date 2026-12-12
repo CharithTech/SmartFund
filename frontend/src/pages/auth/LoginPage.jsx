@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Navigate, useLocation, useNavigate } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../auth/AuthContext";
 import { getRoleHomePath } from "../../services/authService";
 
@@ -19,6 +19,8 @@ export default function LoginPage() {
   const { signIn, status, user, sessionNotice } = useAuth();
   const routeNotice =
     typeof location.state?.notice === "string" ? location.state.notice : "";
+  const successNotice =
+    typeof location.state?.success === "string" ? location.state.success : "";
   const visibleError = error || routeNotice || sessionNotice;
 
   if (status === "authenticated" && user !== null) {
@@ -171,9 +173,15 @@ export default function LoginPage() {
               </p>
             </form>
 
+            {successNotice && !visibleError && (
+              <p className="auth-success-message" role="status">
+                {successNotice}
+              </p>
+            )}
+
             <p className="registration-placeholder">
-              New to SmartFund?{" "}
-              <span>Registration will be available in a later stage.</span>
+              Don&apos;t have an account?{" "}
+              <Link to="/register">Sign up</Link>
             </p>
           </div>
         </section>

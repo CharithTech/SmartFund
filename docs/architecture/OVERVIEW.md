@@ -256,9 +256,10 @@ the shared header intentionally has no notification control.
 2. **Synthetic evaluation only.** Ten authored requester scenarios and 100
    synthetic candidates support deterministic comparison, not real-world
    accuracy or general superiority claims.
-3. **No public registration form.** The API has a startup/investor registration
-   route, but the frontend currently offers sign-in only. Admin accounts must
-   be provisioned outside public self-registration.
+3. **Public registration scope.** The frontend supports Startup and Investor
+   sign-up at `/register`; profile creation remains a separate step, and Admin
+   accounts must be provisioned outside public self-registration. Email
+   verification, OTP, and production abuse controls are future enhancements.
 4. **Limited admin operations.** Admins can view profiles, activate/deactivate
    users, inspect summary counts, and reconcile vectors; there is no separate
    content-moderation, audit-log, or full platform-configuration workflow.

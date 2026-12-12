@@ -7,6 +7,7 @@ import AdminInvestors from "./pages/admin/AdminInvestors";
 import AdminStartups from "./pages/admin/AdminStartups";
 import AdminUsers from "./pages/admin/AdminUsers";
 import LoginPage from "./pages/auth/LoginPage";
+import RegisterPage from "./pages/auth/RegisterPage";
 import InvestorDashboard from "./pages/investor/InvestorDashboard";
 import InvestorMatches from "./pages/investor/InvestorMatches";
 import InvestorProfile from "./pages/investor/InvestorProfile";
@@ -26,6 +27,7 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
           <Route path="/" element={<Navigate to="/admin" replace />} />
           {Object.entries(navigationByRole).map(([role, workspace]) => (
             <Route element={<ProtectedRoute role={role} />} key={role}>

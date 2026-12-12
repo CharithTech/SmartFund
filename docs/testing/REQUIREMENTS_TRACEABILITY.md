@@ -19,7 +19,7 @@ Status terms:
 
 | ID | Original requirement | Implementation location | Verification evidence | Status | Remaining limitation |
 |---|---|---|---|---|---|
-| OBJ-01 | Provide role-based experiences for startups, investors, and administrators. | `frontend/src/App.jsx`; `frontend/src/utils/navigation.js`; `frontend/src/pages/` | Frontend tests/build; recorded three-role browser regression | Complete | Public UI registration is absent. |
+| OBJ-01 | Provide role-based experiences for startups, investors, and administrators. | `frontend/src/App.jsx`; `frontend/src/utils/navigation.js`; `frontend/src/pages/` | Frontend tests/build; recorded three-role browser regression | Complete | None identified for the stated objective. |
 | OBJ-02 | Capture structured startup and investor profiles. | `backend/app/models/`; `backend/app/schemas/`; `frontend/src/pages/startup/`; `frontend/src/pages/investor/` | Backend suite; recorded profile/browser checks | Complete | Profile field completeness remains user-supplied. |
 | OBJ-03 | Use embeddings and vector search to support semantic matching. | `backend/app/services/semantic_matching.py`; `backend/app/services/matching.py`; `backend/app/vector/` | Real local model evaluation; Chroma persistence/reconciliation tests | Partial | Embeddings are used in scoring and cached in Chroma, but candidate retrieval is SQL enumeration, not vector nearest-neighbor search. |
 | OBJ-04 | Use Gemini API capabilities to assist matching insights and platform interactions. | `backend/app/services/gemini_explanations.py`; `backend/app/api/startups.py`; `backend/app/api/investors.py` | Prior real-provider smoke test and mocked provider/fallback tests | Partial | Gemini supports requested match explanations only; it does not rank candidates or power other platform interactions. |
@@ -32,7 +32,7 @@ Status terms:
 |---|---|---|---|---|---|
 | SPEC-01 | Independent frontend and backend applications. | `frontend/`; `backend/app/` | Independent frontend build and backend tests | Complete | None identified. |
 | SPEC-02 | Secure environment-based configuration and secret management. | `backend/app/core/config.py`; `backend/.env.example`; `.gitignore` | Settings validation and source/config inspection | Partial | Local secrets can still sync through OneDrive; production secret store is not configured. |
-| SPEC-03 | JWT authentication and role-based authorization. | `backend/app/api/auth.py`; `backend/app/core/security.py`; `frontend/src/auth/`; `ProtectedRoute.jsx` | Backend auth/role tests and recorded browser login | Complete | Frontend offers sign-in only; registration is API-only. |
+| SPEC-03 | JWT authentication and role-based authorization. | `backend/app/api/auth.py`; `backend/app/core/security.py`; `frontend/src/auth/`; `frontend/src/pages/auth/`; `ProtectedRoute.jsx` | 47 backend tests, 13 frontend tests, production build, and owner-confirmed integration checks; see `SYSTEM_TEST_REPORT.md` | Complete | Public registration does not include email verification or OTP. |
 | SPEC-04 | Startup and investor profile management. | `backend/app/api/startups.py`; `backend/app/api/investors.py`; profile pages/schemas/models | Backend suite and recorded profile regression | Complete | None identified in the requested scope. |
 | SPEC-05 | Admin user and platform-management capabilities. | `backend/app/api/admin.py`; `frontend/src/pages/admin/` | Backend suite; recorded admin feature checks | Partial | Account activation, profile viewing, counts, and vector tools exist; content moderation and broad platform management do not. |
 | SPEC-06 | Semantic embedding generation and vector-based retrieval. | `backend/app/services/semantic_matching.py`; `backend/app/vector/`; matching APIs | Actual Sentence Transformer evaluation; Chroma persistence and reconciliation | Partial | Persistent candidate vectors are reused, but matching does not query Chroma for nearest neighbors. |
@@ -59,7 +59,7 @@ Status terms:
 | M1-05 | Define project scope and roles. | `PROJECT_SPEC.md`; `docs/architecture/OVERVIEW.md` | Role routing/API review | Complete | Original project scope includes partial capabilities noted above. |
 | M2-01 | Configure PostgreSQL and SQLAlchemy. | `backend/app/db/`; models and SQL scripts | PostgreSQL verification recorded; tests use isolated SQLite | Complete | No migration framework/ledger. |
 | M2-02 | Add user and role models. | `backend/app/models/user.py`; schemas | Backend suite | Complete | None identified. |
-| M2-03 | Implement JWT registration and login. | `backend/app/api/auth.py`; `backend/app/core/security.py` | Backend auth tests; prior role regression | Partial | Backend registration exists for startup/investor; frontend registration UI is absent. |
+| M2-03 | Implement JWT registration and login. | `backend/app/api/auth.py`; `backend/app/core/security.py`; `frontend/src/pages/auth/` | 47 backend tests, 13 frontend tests, production build, and owner-confirmed integration checks; see `SYSTEM_TEST_REPORT.md` | Complete | Public registration does not include email verification or OTP. |
 | M2-04 | Add protected routes and role authorization. | `backend/app/api/auth.py`; `frontend/src/components/auth/ProtectedRoute.jsx` | Backend authorization tests and role-workspace browser checks | Complete | UI guards are not a substitute for backend checks; backend checks are present. |
 | M2-05 | Create startup, investor, and admin experiences. | `frontend/src/pages/`; shared layout | Frontend suite/build; recorded three-role browser verification | Complete | One unused Stage 1 fallback component remains, not linked by current role routes. |
 | M3-01 | Implement startup profiles. | `backend/app/api/startups.py`; `models/startup.py`; `schemas/startup.py`; startup pages | Backend suite and recorded profile regression | Complete | None identified. |
@@ -80,7 +80,7 @@ Status terms:
 | M6-04 | Add audit and reporting support. | Dashboard counts and feedback/notification records | Backend suite and schema review | Partial | No immutable audit log or report export. |
 | M7-01 | Add frontend component tests. | `frontend/src/**` and `frontend/tests/` | 8 frontend tests and build | Complete | No standalone accessibility scanner result. |
 | M7-02 | Add backend unit and API tests. | `backend/tests/` | 43 backend tests | Complete | Not a production load or broad external integration test. |
-| M7-03 | Validate authentication and authorization. | Auth/role tests and route dependencies | Backend suite and recorded browser role checks | Complete | Public signup UI remains absent. |
+| M7-03 | Validate authentication and authorization. | Auth/role tests and route dependencies | Backend suite, browser role checks, and owner-confirmed registration/login integration checks; see `SYSTEM_TEST_REPORT.md` | Complete | Production abuse controls remain future work. |
 | M7-04 | Test database and vector workflows. | Interaction/matching/vector tests | Isolated SQLite/API tests; temporary Chroma persistence tests; prior PostgreSQL concurrency and vector reconciliation | Complete | Full live PostgreSQL/Chroma regression is not rerun by the Stage 7 unit suite. |
 | M8-01 | Configure production environment variables. | Environment examples and deployment guide | Source/configuration review | Partial | Production CORS and deployment secret store are not implemented. |
 | M8-02 | Build and deploy the frontend. | Vite build output and `docs/deployment/` | Production build passed | Partial | Build is verified; no public hosting/deployment was performed. |
@@ -92,17 +92,35 @@ Status terms:
 1. The original “vector-based retrieval” requirement is not implemented as
    nearest-neighbor candidate retrieval. PostgreSQL determines the candidate
    set; Chroma stores/reuses candidate embeddings.
-2. The public frontend has sign-in but no registration form, despite the
-   backend's startup/investor registration endpoint and the login page's
-   “Registration will be available in a later stage” note.
-3. Admin controls cover user activation/deactivation and selected
+2. Admin controls cover user activation/deactivation and selected
    operations—not content moderation, audit logging, report exports, or general
    configuration.
-4. Deployment, production CORS, production secrets, rate limiting, and
+3. Deployment, production CORS, production secrets, rate limiting, and
    operations/observability are not configured.
-5. `frontend/src/pages/WorkspacePage.jsx` retains the initial Stage 1
+4. `frontend/src/pages/WorkspacePage.jsx` retains the initial Stage 1
    foundation/placeholder UI. Every currently configured role navigation path
    maps to an implemented page, so this fallback is presently unused.
+
+## Public account registration implementation
+
+The public `/register` page uses the existing `POST /api/auth/register`
+endpoint, which accepts `full_name`, `email`, `password`, and the literal role
+`startup` or `investor`; it returns `201 Created` with a user response and does
+not issue a JWT. Confirmation is checked in the browser and is not sent to the
+API. Successful creation returns the user to `/login`; authentication,
+session storage, role routing, and profile creation remain on their existing
+flows. Public registration continues to reject `admin`.
+
+Isolated verification covers both roles, duplicate email, invalid email,
+missing fields, backend password length, admin rejection, successful login,
+JWT-backed current-user lookup, and the missing-profile response. Frontend
+checks cover required fields, email format, matching confirmation, and the
+Startup/Investor role allowlist. The project owner also confirmed all eight
+manual registration and integration groups passed; detailed results and
+automated release checks are recorded in
+[`SYSTEM_TEST_REPORT.md`](SYSTEM_TEST_REPORT.md). Production rate limiting,
+email verification, and OTP remain outside this scope. Historical Stage 6
+test and evaluation evidence is retained as recorded.
 
 The prior Stage 6 matrix described the role trigger as an unapplied
 “limitation.” The accurate current record is: the migration was prepared and

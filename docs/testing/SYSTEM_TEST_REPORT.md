@@ -350,8 +350,9 @@ representative desktop/tablet/mobile views, and keyboard navigation; its
 viewports were 1440x900, 768x1024, and 390x844. The earlier Stage 6 entry also
 notes that an admin login was not completed in that particular round. Full
 screen-reader, automated contrast, and production browser checks remain
-unverified. Stage 7 did not repeat manual checks because no application UI
-changed.
+unverified. The earlier documentation-only Stage 7 review did not repeat
+manual checks because the UI had not changed at that point. The subsequent
+registration release's manual integration confirmation is recorded below.
 
 ### Technical documentation and diagrams
 
@@ -367,10 +368,11 @@ organized under:
 - `docs/demonstration/DEMONSTRATION_SCRIPT.md`
 
 The traceability matrix maps all objectives, core requirements, and milestone
-tasks from the original `PROJECT_SPEC.md` and `TASKS.md`. It identifies partial
-vector retrieval, missing frontend registration, limited admin moderation and
-audit support, and undeployed production hardening without silently redefining
-those original requirements.
+tasks from the original `PROJECT_SPEC.md` and `TASKS.md`. At the Stage 6
+baseline, it recorded partial vector retrieval, missing frontend registration,
+limited admin moderation and audit support, and undeployed production
+hardening. The registration gap has since been resolved; see the release
+addendum below.
 
 ### Security, privacy, and remaining blockers
 
@@ -393,9 +395,51 @@ those original requirements.
   during prior work; the example has been replaced with placeholders only. If
   that value was a real credential, the owner should rotate it. The actual
   `backend/.env` was not inspected or changed.
-- The unused Stage 1 `WorkspacePage` fallback and the login page's
-  registration-later notice are listed for owner review; no source or demo data
-  was deleted or altered.
+- The unused Stage 1 `WorkspacePage` fallback remains. The Stage 6 cleanup
+  inventory's registration-later finding was resolved by the public
+  registration page and sign-up link; the historical entry is annotated with
+  its resolution.
 
 No university-formatted report or presentation was generated because the
 institutional template and formatting guidance have not been supplied.
+
+## Public Registration Release Addendum (2026-12-12)
+
+The public Startup/Investor registration flow is now implemented through the
+existing `POST /api/auth/register` endpoint. The API accepts a full name, valid
+email, password of at least eight characters, and `startup` or `investor`
+role; it returns `201 Created` with a user response and does not issue a JWT.
+Password confirmation is validated in the browser and is not included in the
+request. Successful registration returns the user to sign-in. Profile
+creation remains separate, and public Admin registration remains rejected.
+
+### Automated release verification
+
+| Area | Result |
+|---|---|
+| Backend unit/API suite | **47 passed** (`python -m unittest discover -s tests -v`) |
+| Frontend Node suite | **13 passed** (`npm test`) |
+| Production frontend build | **Passed** (`npm run build`) |
+
+The backend tests use isolated SQLite fixtures and temporary Chroma storage.
+The registration browser/API verification used a temporary SQLite database
+with vector storage disabled; the temporary database was removed. Existing
+accounts and vector collections were not modified.
+
+### Owner-confirmed manual integration
+
+The project owner confirmed all eight manual integration groups completed
+successfully:
+
+1. Registration and validation.
+2. New Startup account creation.
+3. Existing Investor dashboard, Discovery, and Matches updates.
+4. New Investor account creation.
+5. Existing Startup dashboard, Discovery, and Matches updates.
+6. Admin dashboard statistics synchronization.
+7. Discoverability and intelligent matching synchronization.
+8. Authentication and responsive UI regression.
+
+Email verification, OTP, and production registration abuse controls remain
+future enhancements. Earlier Stage 6 test counts and limitations above are
+historical results and have not been replaced by this addendum.

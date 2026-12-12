@@ -19,8 +19,26 @@
    disclosure first. If it is disabled or fails, identify the deterministic
    fallback accurately. Do not trigger a real provider request unless the
    demo owner has approved it.
+7. For a public sign-up walkthrough, use a disposable local database or
+   specifically designated synthetic accounts. Do not add test accounts to a
+   shared demonstration dataset.
 
 ## Walkthrough
+
+### 0. Public account registration
+
+1. Open <http://localhost:5173/register> (or choose **Sign up** from the
+   sign-in page).
+2. Create a synthetic Startup or Investor account with a valid email and a
+   password of at least eight characters. Public registration does not offer
+   Admin.
+3. Confirm the success message and return to `/login`; sign in with the
+   account created for this isolated walkthrough.
+4. The user opens the selected role's workspace. Follow its missing-profile
+   prompt to create a profile separately; registration does not create one.
+5. Remove test accounts only by disposing of the isolated database through its
+   approved local setup/cleanup procedure. Do not run destructive cleanup
+   against the shared demonstration database.
 
 ### 1. Startup workspace
 

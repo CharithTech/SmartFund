@@ -18,7 +18,7 @@ contains live local state and historical evidence, so cleanup requires care.
 | `docs/evaluation/*` v1 and v2 artifacts | Original historical results and corrected reproducible evaluation | Preserve both versions; they are required evidence. |
 | `backend/migrations/*` | Schema evolution scripts, including role constraints | Preserve; not disposable artifacts. |
 | `frontend/src/pages/WorkspacePage.jsx` | Stage 1 foundation/placeholder fallback. Current explicit role routes map to implemented pages, so no current navigation item uses this component. | Candidate for a later route cleanup after confirming all route behavior; not deleted. |
-| `frontend/src/pages/auth/LoginPage.jsx` registration note | Frontend says registration will be available later, while a backend registration API exists. There is no public registration UI. | Genuine product/documentation mismatch and feature limitation; decide whether to add registration UI or revise the wording in a separate approved task. Not changed here. |
+| `frontend/src/pages/auth/LoginPage.jsx` registration note | Historical finding: the sign-in page once said registration would be available later despite the backend API. | Resolved by the public Startup/Investor `/register` page and sign-up link. This entry is retained as historical cleanup evidence; see the registration release addendum in `docs/testing/SYSTEM_TEST_REPORT.md`. |
 | `backend/reset_*password*.py`, `backend/seed_demo_data.py` | Account-reset/seed utilities can change local account state; their contents were not inspected for this cleanup inventory. | Retain and do not run during routine testing or demonstration; review separately before any authorized use. |
 
 No separate temporary test scripts or log files were identified in the project

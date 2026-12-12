@@ -409,36 +409,23 @@ npm run dev
 | Web application | <http://localhost:5173> |
 | API root | <http://localhost:8000/> |
 | Health check | <http://localhost:8000/health> |
-| Swagger UI / account registration | <http://localhost:8000/docs> |
+| API documentation | <http://localhost:8000/docs> |
 | ReDoc | <http://localhost:8000/redoc> |
 
 ## Create accounts and use the workspaces
 
-There is **no frontend registration page** at this time. Create Startup and
-Investor accounts through Swagger:
+Public registration is available at <http://localhost:5173/register>, with a
+sign-up link on the sign-in page. Create an account with a full name, a valid
+email address, a password of at least eight characters, and the **Startup** or
+**Investor** role. Registration returns to sign-in; use the new credentials to
+open the role-specific workspace. Admin accounts cannot be created through
+public registration and must be provisioned with `backend/create_admin.py`.
 
-1. Open <http://localhost:8000/docs>.
-2. Expand `POST /api/auth/register`, select **Try it out**, and submit a request
-   with `full_name`, a valid `email`, a password of at least eight characters,
-   and `role` set to either `startup` or `investor`.
-3. Use the sign-in page at <http://localhost:5173> with that account.
-4. Complete the corresponding Startup or Investor profile in its workspace.
-
-Example request shape (replace every placeholder with your own local test
-values):
-
-```json
-{
-  "full_name": "Example Startup",
-  "email": "you@example.test",
-  "password": "<choose-a-unique-password>",
-  "role": "startup"
-}
-```
-
-Use `"role": "investor"` for an investor account. Account registration and
-profile creation are separate steps. Create administrators only with
-`backend/create_admin.py`.
+Account registration and profile creation are separate steps. After signing
+in, follow the workspace prompt to create a Startup or Investor profile; no
+incomplete profile is created automatically. The registration API remains
+documented in Swagger at <http://localhost:8000/docs> as
+`POST /api/auth/register`.
 
 After signing in:
 
@@ -631,8 +618,9 @@ real external-provider test.
 
 ## Known limitations
 
-- No frontend registration form; startup/investor registration is performed
-  through the Swagger API. Admin creation is a separate interactive script.
+- Public registration has no email verification or OTP flow, and production
+  abuse controls/rate limits are not configured. Admin creation is a separate
+  interactive script.
 - PostgreSQL enumerates candidates; ChromaDB does not provide nearest-neighbor
   candidate retrieval.
 - Evaluation is based on synthetic, authored profiles and is not evidence of
@@ -648,8 +636,8 @@ real external-provider test.
 
 ## Future enhancements
 
-- Add a public Startup/Investor registration interface with appropriate abuse
-  controls.
+- Add optional email verification and OTP, plus production-appropriate public
+  registration abuse controls.
 - Evaluate vector-based candidate retrieval while retaining PostgreSQL
   eligibility enforcement and explainable scoring.
 - Validate recommendation quality using consented, privacy-reviewed,

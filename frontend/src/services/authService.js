@@ -57,6 +57,31 @@ export async function getCurrentUser() {
   return parseUserResponse(response);
 }
 
+export async function registerAccount({ full_name, email, password, role }) {
+  const response = await apiRequest("/api/auth/register", {
+    method: "POST",
+    body: { full_name, email, password, role },
+    authenticated: false,
+  });
+
+  if (
+    !isObject(response) ||
+    !Number.isInteger(response.id) ||
+    typeof response.full_name !== "string" ||
+    typeof response.email !== "string" ||
+    response.role !== role ||
+    typeof response.is_active !== "boolean" ||
+    !response.is_active
+  ) {
+    throw new ApiError(
+      "The registration endpoint returned an invalid account response.",
+      201,
+    );
+  }
+
+  return response;
+}
+
 export async function signIn(email, password) {
   const response = await apiRequest("/api/auth/login", {
     method: "POST",
